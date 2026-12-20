@@ -1,289 +1,225 @@
-# Astrofy | Personal Portfolio Website Template
+# Shahriar Tamjid — Portfolio
 
-![Astrofy | Personal Porfolio Website Template](public/social_img.webp)
+A premium, end-to-end personal portfolio website built from scratch with **React 19**, **TypeScript**, and **Vite**.
 
-Astrofy is a free and open-source template for your Personal Portfolio Website built with Astro and TailwindCSS. Create in minutes a website with a Blog, CV, Project Section, Store, and RSS Feed.
+This project uses a custom design system from `src/styles/globals.css` as the visual foundation (the “UI soul” of the portfolio). It includes smooth scrolling, subtle animations, and a clean, modular code structure that is easy to maintain and extend.
 
-## Demo
+---
 
-View a live demo of [Astrofy](https://astrofy-template.netlify.app/)
+## Project Overview
 
-## Installation
+**Owner:** Shahriar Tamjid  
+**Role:** Software Engineer
 
-Run the following command in your terminal
+The website includes the main portfolio sections and dedicated detail pages:
 
-```bash
-pnpm install
-```
+- Home
+- Projects (with dedicated project detail pages)
+- Services
+- Store (with affiliate “Get It Now!” links)
+- Blog (with dedicated blog detail pages)
+- CV / Resume
+- 404 page
 
-Once the packages are installed you are ready to run astro. Astro comes with a built-in development server that has everything you need for project development. The astro dev command will start the local development server so that you can see your new website in action for the very first time.
-
-```bash
-pnpm run dev
-```
+---
 
 ## Tech Stack
 
-- [Astro](https://astro.build)
-- [tailwindcss](https://tailwindcss.com/)
-- [DaisyUI](https://daisyui.com/)
+- **React 19** — UI library
+- **TypeScript** — type safety and better developer experience
+- **Vite** — fast dev server and production build tool
+- **React Router** — client-side routing
+- **Tailwind CSS v4** — utility classes (used alongside the custom global design system)
+- **Lenis** — smooth scrolling
+- **Motion** — animations (scroll/entrance effects)
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+ (recommended: latest LTS)
+- npm
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Start development server
+
+```bash
+npm run dev
+```
+
+### Create a production build
+
+```bash
+npm run build
+```
+
+### Preview the production build locally
+
+```bash
+npm run preview
+```
+
+---
 
 ## Project Structure
 
-```php
-├── src/
-│   ├── components/
-│   │   ├── cv/
-│   │   │   ├── TimeLine
-│   │   ├── BaseHead.astro
-│   │   ├── Card.astro
-│   │   ├── Footer.astro
-│   │   ├── Header.astro
-│   │   └── HorizontalCard.astro
-│   │   └── SideBar.astro
-│   │   └── SideBarMenu.astro
-│   │   └── SideBarFooter.astro
-│   ├── content/
-│   │   ├── blog/
-│   │   │   ├── post1.md
-│   │   │   ├── post2.md
-│   │   │   └── post3.md
-│   │   ├── store/
-│   │   │   ├── item1.md
-│   │   │   ├── item2.md
-│   ├── layouts/
-│   │   └── BaseLayout.astro
-│   │   └── PostLayout.astro
-│   └── pages/
-│   │   ├── blog/
-│   │   │   ├── [...page].astro
-│   │   │   ├── [slug].astro
-│   │   └── cv.astro
-│   │   └── index.astro
-│   │   └── projects.astro
-│   │   └── rss.xml.js
-│   ├── styles/
-│   │   └── global.css
-│   └── config.ts
-├── public/
-│   ├── favicon.svg
-│   └── profile.webp
-│   └── social_img.webp
-├── astro.config.mjs
-├── tailwind.config.cjs
-├── package.json
-└── tsconfig.json
+```text
+public/
+├── favicon.svg                 # React favicon
+├── profile.webp                # Profile image
+├── post_img.webp               # Placeholder project/blog image
+└── ...                         # Other static assets
+
+src/
+├── components/                 # Reusable UI components
+│   ├── Navbar.tsx              # Top navigation (desktop + mobile)
+│   ├── Footer.tsx              # Global footer
+│   ├── Reveal.tsx              # Reusable scroll animation wrapper (Motion)
+│   └── ProjectCard.tsx         # Reusable project card with "Read More"
+│
+├── data/
+│   └── site.ts                 # Centralized content/config (single source of truth)
+│
+├── layouts/
+│   └── RootLayout.tsx          # Shared app shell (Navbar + Outlet + Footer + Lenis)
+│
+├── pages/                      # Route-level pages
+│   ├── HomePage.tsx
+│   ├── ProjectsPage.tsx
+│   ├── ProjectDetailPage.tsx   # Dedicated project details (/projects/:slug)
+│   ├── ServicesPage.tsx
+│   ├── StorePage.tsx           # Store items with affiliate CTA buttons
+│   ├── BlogPage.tsx
+│   ├── BlogDetailPage.tsx      # Dedicated blog post page (/blog/:slug)
+│   ├── CvPage.tsx
+│   └── NotFoundPage.tsx
+│
+├── styles/
+│   └── globals.css             # Design system / global styles (UI soul)
+│
+├── App.tsx                     # Route configuration
+└── main.tsx                    # React app entry point
+
+index.html                      # Vite HTML entry file
+vite.config.ts                  # Vite configuration
+tsconfig.json                   # TypeScript configuration
+package.json                    # Scripts and dependencies
 ```
 
-### Site config
-
-You can change global site configuration on '/src/config.ts' file:
-
-- **SITE_TITLE**: Default pages title.
-- **SITE_DESCRIPTION**: Default pages title.
-- **GENERATE_SLUG_FROM_TITLE**: By default Astrofy will generate the blog slug pages base on the article name. Set this var to false if you want to use the Astro file base (Compatible with Astrofy older versions).
-- **TRANSITION_API**: Enable and disable transition API
-
-### Components usage
-
-#### Layout Components
-
-The `BaseHead`, `Footer`, `Header`, and `SideBar` components are already included in the layout system. To change the website content you can edit the content of these components.
-
-##### SideBar
-
-In the Sidebar you can change your profilePicture, links to all your website pages, and your social icons.
-
-You can change your avatar shape using [mask classes](https://daisyui.com/components/mask/).
-
-The used social-icons are SVG form [BoxIcons](https://boxicons.com/) pack. You can replace the icons in the `SideBarFooter` component
-
-To add a new page in the sidebar go to the `SideBarMenu` component.
-
-```
-<li><a class="py-3 text-base" id="home" href="/">Home</a></li>
-
-```
-
-**Note**: In order to change the sidebar menu's active item, you need to setup the prop `sideBarActiveItemID` in the `BaseLayout` component of your new page and add that id to the link in the `SideBarMenu`
-
-#### TimeLine
-
-The timeline components are used to confirm the CV.
-
-```html
-<div class="time-line-container">
-  <TimeLineElement title="Element Title" subtitle="Subtitle">
-    Content that can contain
-    <div>divs</div>
-    and <span>anything else you want</span>.
-  </TimeLineElement>
-  ...
-</div>
-```
-
-#### Card & HorizontalCard
-
-The cards are primarly used for the Project and the Blog components. They include a picture, a title, and a description. 
-
-```html
-<HorizontalCard title="Card Title" img="imge_url" desc="Description" url="Link
-URL" target="Optional link target (_blank default)" badge="Optional badge"
-tags={['Array','of','tags']} />
-```
-
-#### HorizontalCard Shop Item
-
-
-This component is already included in the Store layout of the template. In case you want to use it in another place these are the props.
-
-```html
-<HorizontalShopItem
-  title="Item Title"
-  img="imge_url"
-  desc="Item description"
-  pricing="current_price"
-  oldPricing="old_price"
-  checkoutUrl="external store checkout url"
-  badge="Optional badge"
-  url="item details url"
-  custom_link="Custom link url"
-  custom_link_label="Cutom link btn label"
-  target="Optional link target (_self default)"
-/>
-```
-
-#### Adding a Custom Component
-
-To add a custom component, you can create a .astro file in the components folder under the source folder. 
-
-Components must follow this template. The ```---``` represents the code fence and uses Javascript and can be used for imports. 
-
-The HTML component is the actual style of your new component. 
-
-```html
 ---
-// Component Script (JavaScript)
+
+## How the Code Is Organized (React Best Practices)
+
+This project follows practical React best practices to keep the code clean, readable, and scalable.
+
+### 1. Clear separation of concerns
+- **`pages/`** contains route-level screens.
+- **`components/`** contains reusable UI pieces.
+- **`layouts/`** contains the shared page shell.
+- **`data/`** contains content/configuration.
+- **`styles/`** contains the global design system.
+
+This makes it easier to find code and change things safely.
+
+### 2. Single source of truth for content
+Most editable content is stored in `src/data/site.ts` (name, bio, links, projects, blog posts, store items, affiliate URLs).
+
+This avoids duplicating text across multiple files and makes updates faster.
+
+### 3. Reusable components
+Common UI is built once and reused:
+- `ProjectCard` for project listings
+- `Reveal` for animation behavior
+- `Navbar` and `Footer` for global layout
+
+This keeps the UI consistent and reduces repeated code.
+
+### 4. Route-based page structure
+Routes are defined in `src/App.tsx` using React Router.  
+Dedicated detail pages use dynamic route params:
+- `/projects/:slug`
+- `/blog/:slug`
+
+This is a clean and scalable pattern for content detail pages.
+
+### 5. Typed data and props (TypeScript)
+The project uses TypeScript types for shared data structures (for example project/blog/store types in `src/data/site.ts`) and component props.
+
+This helps catch mistakes early and makes the code easier to understand.
+
+### 6. Shared layout with `<Outlet />`
+`RootLayout.tsx` handles the common app frame (navbar, footer, smooth scroll, route scroll reset).  
+Page components only focus on their own content.
+
+### 7. Simple, readable side effects
+`useEffect` is used only where needed:
+- Lenis smooth-scroll initialization/cleanup
+- Scroll-to-top on route change
+- Mobile nav close on route change
+- Active nav indicator positioning
+
+Effects are small and focused, which keeps behavior predictable.
+
+### 8. Accessible and semantic UI basics
+The code uses semantic elements (`header`, `main`, `footer`, `section`, `article`, `nav`) and accessibility-friendly attributes where useful (`aria-label`, `aria-expanded`, `aria-controls`, `alt` text).
+
+### 9. Styling consistency
+The visual style is driven by `src/styles/globals.css` (custom theme/utilities) plus Tailwind utility classes for layout and spacing.  
+This keeps the design consistent across pages.
+
 ---
-<!-- Component Template (HTML + JS Expressions) -->
+
+## Content & Customization Guide
+
+### Update personal info / site content
+Edit:
+- `src/data/site.ts`
+
+You can change:
+- Name, role, bio
+- Email and social links
+- Project cards and project detail content
+- Blog posts and blog detail content
+- Store items and affiliate links (`affiliateUrl`)
+
+### Update design (colors, typography, buttons, UI feel)
+Edit:
+- `src/styles/globals.css`
+
+### Update routing
+Edit:
+- `src/App.tsx`
+
+### Update global layout behavior
+Edit:
+- `src/layouts/RootLayout.tsx`
+
+Examples:
+- Smooth scroll settings (Lenis)
+- Route change scroll behavior
+- Global page shell
+
+---
+
+## Notes
+
+- The `store` page uses **“Get It Now!”** buttons that open affiliate/partner links.
+- Project and blog cards use **“Read More”** buttons that open dedicated detail pages.
+- Static assets (images/favicon) are stored in `public/`.
+
+---
+
+## Scripts
+
+```bash
+npm run dev      # Start local development server
+npm run build    # Build for production
+npm run preview  # Preview the production build
 ```
-
-For more details, see the [astro components](https://docs.astro.build/en/core-concepts/astro-components/) documentation here. 
-
-### Layouts
-
-Include `BaseLayout` in each page you add and `PostLayout` to your post pages.
-
-The BaseLayout defines a general template for each new webpage you want to add. It imports constants SITE_TITLE and SITE_DESCRIPTION which can be modified in the ```../config``` folder. Data placed there can be imported anywhere using import. 
-
-### Content
-
-You can add a [content collection](https://docs.astro.build/en/guides/content-collections/) in `/content/' folder, you will need add it at config.ts.
-
-#### config.ts
-
-Where you need to define your content collections, we define our content schemas too.
-
-#### Blog
-
-Add your `md` blog post in the `/content/blog/` folder.
-
-##### Post format
-
-Add code with this format in the top of each post file.
-
-```
----
-title: "Post Title"
-description: "Description"
-pubDate: "Post date format(Sep 10 2022)"
-heroImage: "Post Hero Image URL"
----
-```
-
-### Pages
-
-#### Blog
-
-Blog uses Astro's content collection to query post's `md`.
-
-##### [page].astro
-
-The `[page].astro` is the route to work with the paginated post list. You can change there the number of items listed for each page and the pagination button labels.
-
-##### [slug].astro
-
-The `[slug].astro` is the base route for every blog post, you can customize the page layout or behaviour, by default uses `content/blog` for content collection and `PostLayout` as layout.
-
-#### Shop
-
-Add your `md` item in the `/pages/shop/` folder.
-
-##### [page].astro
-
-The `[page].astro` is the route to work with the paginated item list. You can change there the number of items listed for each page and the pagination button labels. The shop will render all `.md` files you include inside this folder.
-
-##### Item format
-
-Add code with this format at the top of each item file.
-
-```js
----
-title: "Demo Item 1"
-description: "Item description"
-heroImage: "Item img url"
-details: true // show or hide details btn
-custom_link_label: "Custom btn link label"
-custom_link: "Custom btn link"
-pubDate: "Sep 15 2022"
-pricing: "$15"
-oldPricing: "$25.5"
-badge: "Featured"
-checkoutUrl: "https://checkouturl.com/"
----
-```
-
-#### Static pages
-
-The other pages included in the template are static pages. The `index` page belongs to the root page. You can add your pages directly in the `/pages` folder and then add a link to those pages in the `sidebar` component.
-
-Feel free to modify the content included in the pages that the template contains or add the ones you need.
-
-### Theming
-
-To change the template theme change the `data-theme` attribute of the `<html>` tag in `BaseLayout.astro` file.
-
-You can choose among 30 themes available or create your custom theme. See themes available [here](https://daisyui.com/docs/themes/).
-
-## Sitemap
-
-The Sitemap is generated automatically when you build your website in the root of the domain. Please update the `robots.txt` file in the public folder with your site name URL for the Sitemap.
-
-## Deploy
-
-You can deploy your site on your favourite static hosting service such as Vercel, Netlify, GitHub Pages, etc.
-
-The configuration for the deployment varies depending on the platform where you are going to do it. See the [official Astro information](https://docs.astro.build/en/guides/deploy/) to deploy your website.
-
-> **⚠️ CAUTION** </br>
-> The Blog pagination of this template is implemented using dynamic route parameters in its filename and for now this format is incompatible with SSR deploy configs, so please use the default static deploy options for your deployments.
-
-## Contributing
-
-Suggestions and pull requests are welcomed! Feel free to open a discussion or an issue for a new feature request or bug.
-
-One of the best ways to contribute is to grab a [bug report or feature suggestion](https://github.com/manuelernestog/astrofy/issues) that has been marked `accepted` and dig in.
-
-Please be wary of working on issues _not_ marked as `accepted`. Just because someone has created an issue doesn't mean we'll accept a pull request for it.
-
-## License
-
-Astrofy is licensed under the MIT license — see the [LICENSE](https://github.com/manuelernestog/astrofy/blob/main/LICENSE) file for details.
-
-## Contributors
-
-<a href="https://github.com/manuelernestog/astrofy/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=manuelernestog/astrofy" />
-</a>
-
-Made with [contrib.rocks](https://contrib.rocks).
