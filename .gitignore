@@ -27,3 +27,12 @@ Thumbs.db
 
 # Vite cache
 .vite/
+
+# Cloudflare / Wrangler local state
+.wrangler/
+.dev.vars
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
