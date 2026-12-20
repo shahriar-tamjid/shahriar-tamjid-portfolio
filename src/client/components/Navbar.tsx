@@ -23,9 +23,13 @@ export default function Navbar() {
   const location = useLocation();
 
   // Close mobile menu when user goes to a different page.
-  useEffect(() => {
+  // Adjusting state during render (instead of in an effect) keeps the same
+  // behaviour and avoids an extra render pass.
+  const [lastPath, setLastPath] = useState(location.pathname);
+  if (lastPath !== location.pathname) {
+    setLastPath(location.pathname);
     setOpen(false);
-  }, [location.pathname]);
+  }
 
   // Move the active white box behind the current desktop link.
   useEffect(() => {
