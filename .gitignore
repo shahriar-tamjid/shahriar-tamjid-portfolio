@@ -1,22 +1,27 @@
-# build output
-dist/
-.cache
-# dependencies
+# Dependencies
 node_modules/
 
-# logs
+# Build output
+dist/
+dist-ssr/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# TypeScript build cache
+*.tsbuildinfo
 
-# environment variables
-.env
-.env.production
-
-# macOS-specific files
+# Editor/OS files
 .DS_Store
+Thumbs.db
 
-# Astro
-.astro/
+# Vite cache
+.vite/
