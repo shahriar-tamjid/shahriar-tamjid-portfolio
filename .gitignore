@@ -36,3 +36,6 @@ Thumbs.db
 test-results/
 playwright-report/
 blob-report/
+
+# Generated seed SQL
+.seed/

@@ -1,0 +1,18 @@
+# Copy this file to `.dev.vars` for local development and fill in the values.
+# `.dev.vars` is gitignored and must never be committed.
+
+# GitHub OAuth App (create a separate development app with callback
+# http://localhost:5173/api/auth/github/callback)
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+
+# Numeric GitHub user ID of the only account allowed into /admin.
+# Find it at https://api.github.com/users/<username> (the "id" field).
+ADMIN_GITHUB_ID=
+
+# Random 32-byte signing secret for the OAuth state cookie.
+# Generate with: openssl rand -base64 32
+SESSION_SECRET=
+
+# Public origin of the site, without a trailing slash.
+PUBLIC_ORIGIN=http://localhost:5173

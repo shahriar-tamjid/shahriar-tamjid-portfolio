@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "shahriar-tamjid-portfolio",
+  "main": "./src/worker/index.ts",
+  "compatibility_date": "2026-12-20",
+  "upload_source_maps": true,
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    // The Cloudflare Vite plugin points this at the client build output (dist/client).
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/media/*", "/admin", "/admin/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "portfolio-db",
+      // Placeholder for local development. Replace with the real ID after
+      // `wrangler d1 create portfolio-db` (Phase 10).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "GITHUB_CLIENT_ID": "",
+    "ADMIN_GITHUB_ID": "",
+    "PUBLIC_ORIGIN": "http://localhost:5173"
+  }
+}
