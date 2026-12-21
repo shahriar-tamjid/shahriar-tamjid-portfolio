@@ -1,655 +1,250 @@
-# PROJECT_REFERENCE.md — Shahriar Tamjid Portfolio (Current State)
+# PROJECT_REFERENCE.md — Shahriar Tamjid Portfolio + CMS (Current State)
 
-> **Purpose:** This document is a complete, source-accurate handoff/reference for this repository.  
-> An AI agent (or developer) should be able to understand the full project structure, content, tech stack, behavior, and current state from this file alone.
+> **Purpose:** source-accurate handoff/reference for this repository. An AI agent or developer should be able to understand the structure, routes, API surface, schema, auth flow, scripts and current state from this file alone.
 
 ---
 
 ## 1) Project Identity
 
-- **Project name (package):** `shahriar-tamjid-portfolio`
-- **Version:** `1.0.0`
-- **Type:** Private frontend web app (single-page app with client-side routing)
-- **Owner / site identity (from `src/data/site.ts`):**
-  - Name: `Shahriar Tamjid`
-  - First name: `Tamjid`
-  - Role: `Systems Architect`
+- **Package:** `shahriar-tamjid-portfolio` (v1.0.0, private)
+- **Type:** Full-stack single-page app + private CMS on one Cloudflare Worker (Hono) with D1
+- **Owner / site identity (seed data):**
+  - Name: `Shahriar Tamjid`, first name `Tamjid`, role `Systems Architect`
   - Tagline: `Building scalable systems with clean, reliable engineering.`
-  - Bio: `I build full-stack applications and engineer the data-intensive systems behind them. Passionate about system design, backend architecture, and building the data and cloud infrastructure that powers modern software.`
-  - Email: `shahriartamjid@gmail.com`
-  - Location/status line: `Available for work`
-  - GitHub: `https://github.com/shahriar-tamjid`
-  - LinkedIn: `https://www.linkedin.com/in/shahriar-tamjid`
-  - X/Twitter: `https://twitter.com/tamjidlive`
-  - Instagram: `https://instagram.com/tamjidlive`
-- **Current positioning:** Personal portfolio with projects, services, store (affiliate links), blog, and CV/resume pages.
+  - Bio: `I build full-stack applications and engineer the data-intensive systems behind them. ...`
+  - Email: `shahriartamjid@gmail.com`, status `Available for work`
+  - Socials: GitHub, LinkedIn, X (Twitter), Instagram
+- **Live URL:** `https://shahriar-tamjid-portfolio.shahriartamjid.workers.dev`
+- **Branch:** `feat/cms`
 
 ---
 
-## 2) Current Project State (Important)
+## 2) Current State
 
-- The project is currently a **React + Vite + TypeScript** portfolio (migrated away from an Astro template).
-- The working tree is **dirty / mid-migration cleanup state** (old Astro files are deleted, new React files are present/untracked/modified). `git status --short` shows:
-  - Modified: `.gitignore`, `README.md`, `package.json`, `public/favicon.svg`, `tsconfig.json`
-  - Deleted (legacy Astro): `.npmrc`, `.vscode/*`, `astro.config.mjs`, `pnpm-lock.yaml`, old `src/components/*.astro`, old `src/content/*`, old `src/layouts/*.astro`, old `src/lib/createSlug.ts`, old `src/pages/*.astro`, `src/styles/global.css`, `tailwind.config.cjs`, etc.
-  - Untracked/new (current app): `index.html`, `package-lock.json`, `vite.config.ts`, `src/App.tsx`, `src/main.tsx`, `src/components/{Navbar,Footer,ProjectCard,Reveal}.tsx`, `src/data/site.ts`, `src/layouts/RootLayout.tsx`, `src/pages/*.tsx`, `src/styles/globals.css`, new public SVG/JPG assets.
-- **Build status (last verified in-session):** `npm run build` passes (`tsc -b && vite build`).
-- `README.md` exists but is slightly stale relative to the actual current code (for example it still mentions `profile.webp` and affiliate "Get It Now!" only; current code also includes `Research Works` button, Instagram link, `profile-navbar.jpg`, `portfolio-pic.jpg`, and footer no longer shows the Astrofy template credit). **This file (`PROJECT_REFERENCE.md`) is the accurate current-state reference.**
-
----
-
-## 3) Tech Stack & Tools
-
-### Runtime / UI
-- **React** `^19.1.1`
-- **React DOM** `^19.1.1`
-- **React Router DOM** `^7.8.2` (client-side routing via `BrowserRouter`, `Routes`, `Route`, `NavLink`, `Link`, `Outlet`, `useParams`, `useLocation`)
-
-### Build / Language / Styling
-- **Vite** `^7.1.2` (dev server/build)
-- **@vitejs/plugin-react** `^5.0.0` (React Fast Refresh / JSX transform)
-- **TypeScript** `~5.8.3` (strict mode enabled)
-- **Tailwind CSS v4** `^4.1.12`
-- **@tailwindcss/vite** `^4.1.12` (Tailwind v4 Vite integration)
-
-### Animation / UX
-- **Motion** (`motion` package) `^12.23.12` (used as `motion/react` for reveal/hover animations)
-- **Lenis** `^1.3.11` (smooth scrolling)
-
-### Fonts / Icons
-- **Inter** font loaded via Google Fonts in `index.html` (also `@fontsource/inter` is in dependencies, but the app currently loads Inter from Google Fonts link in HTML; `globals.css` sets `--font-sans: Inter, sans-serif`)
-- **Material Symbols Rounded** loaded via Google Fonts in `index.html` (icon font used for UI icons like arrows/menu/terminal)
-
-### Tooling / Config
-- TypeScript config: `tsconfig.json` (bundler module resolution, `react-jsx`, strict, no emit)
-- Vite config: `vite.config.ts` with `react()` and `tailwindcss()` plugins
-- Package manager lockfile present: `package-lock.json` (npm)
+- Public site is behaviourally and visually identical to the original React portfolio (Playwright visual baselines unchanged; `globals.css` unchanged).
+- All public content is editable from `/admin` (settings, 63 page-copy strings, socials, nav, tech logos, projects, services, store, blog, CV, media).
+- Local: `npm run db:reset:local` → `npm run dev` (port 5173). Build/preview: `npm run build` → `npm run preview` (port 4173).
+- Tests passing locally: `tsc` (client + worker), ESLint, Vitest (5 files, 45 tests), Playwright (mobile/tablet/desktop visual + behaviour, admin E2E, accessibility; 50 passed, 5 skipped by design).
+- Remote: D1 `portfolio-db` created (`d9db8a4d-9b9f-49fd-ad68-16f17f47a606`), migrations + seed applied, Worker deployed, production GitHub OAuth App configured (`GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET`), `scripts/smoke.ts` green.
+- **Pending:** the live GitHub sign-in check at `/admin` (Human Checkpoint D).
 
 ---
 
-## 4) Scripts / How to Run
+## 3) Tech Stack
 
-From `package.json`:
-
-```bash
-npm install      # install dependencies
-npm run dev      # start Vite dev server
-npm run build    # type-check/build: tsc -b && vite build
-npm run preview  # preview production build
-```
+- **Runtime/UI:** React 19, React Router 7 (`BrowserRouter`), TanStack Query 5, Zod 4, `@dnd-kit` (core/sortable/utilities), Motion, Lenis
+- **Worker:** Hono 5, `@hono/zod-validator`, Hono `secureHeaders`, Drizzle ORM 0.45 + `drizzle-kit`, Cloudflare Workers Static Assets, D1, Cache API, Web Crypto (HMAC + SHA-256)
+- **Build/tooling:** Vite 7, `@cloudflare/vite-plugin@1.72.3`, TypeScript 5.8 (strict), Tailwind v4, ESLint 10 (flat), Prettier, Vitest 5 + `@cloudflare/vitest-plugin@1.13.0`, Playwright (`@playwright/test`, `@axe-core/playwright`), wrangler 4, tsx
+- **TypeScript projects:** `tsconfig.json` (solution refs) → `tsconfig.client.json` (DOM, alias `@/*` → `src/client`, `@shared/*` → `src/shared`) and `tsconfig.worker.json` (workers-types, alias `@shared/*`)
 
 ---
 
-## 5) Project Structure (Current)
+## 4) Scripts (`package.json`)
+
+| Script | Purpose |
+| --- | --- |
+| `dev` | Vite + Cloudflare plugin dev server (SPA + Worker + local D1) on 5173 |
+| `build` | `tsc` client + worker, then `vite build` → `dist/client` and `dist/server` |
+| `preview` | Serve the built Worker + assets (port 4173) |
+| `typecheck` | `tsc -p tsconfig.client.json && tsc -p tsconfig.worker.json` |
+| `lint` / `format` | ESLint / Prettier |
+| `test:unit` | `vitest run` |
+| `test:e2e` | `playwright test` (all suites) |
+| `test:visual` | `playwright test visual` |
+| `db:generate` | Drizzle migration from schema |
+| `db:migrate:local` / `remote` | Apply migrations |
+| `db:seed:local` / `remote` | Generate + apply idempotent seed SQL |
+| `db:reset:local` | Wipe local D1, migrate, seed |
+| `deploy` | Build + remote migrate + `wrangler deploy` |
+| `smoke` | `tsx scripts/smoke.ts <base-url>` |
+
+Other scripts: `scripts/create-test-session.ts` (local-only test session helper), `scripts/backup.sh` (dated D1 export).
+
+---
+
+## 5) Project Structure
 
 ```text
-portfolio-v7/
-├── .git/                         # Git repository metadata
-├── .github/                      # GitHub folder (present; not part of app runtime)
-├── .gitignore                    # Git ignore rules (node_modules, dist, env, tsbuildinfo, .vite, etc.)
-├── dist/                         # Production build output (generated)
-├── index.html                    # Vite HTML entry point (meta tags, fonts, root div)
-├── LICENSE                       # License file
-├── node_modules/                 # Installed dependencies
-├── package.json                  # Scripts + dependencies
-├── package-lock.json             # npm lockfile
-├── PROJECT_REFERENCE.md          # This handoff/reference document
-├── README.md                     # Project README (slightly stale vs current code)
-├── tsconfig.json                 # TypeScript config
-├── tsconfig.tsbuildinfo          # TS incremental build cache artifact
-├── vite.config.ts                # Vite config (React + Tailwind plugins)
-├── public/                       # Static assets served from site root
-│   ├── aws-svgrepo-com.svg       # Tech logo (AWS) - color-adjusted for dark bg
-│   ├── favicon.ico               # Favicon (also referenced by index.html)
-│   ├── favicon.svg               # React-themed SVG favicon (asset present)
-│   ├── itemPreview.webp          # Store item placeholder image
-│   ├── laravel-svgrepo-com.svg   # Tech logo (Laravel)
-│   ├── portfolio-pic.jpg         # Hero/profile portrait image
-│   ├── post_img.webp             # Placeholder image for projects/blog posts
-│   ├── postgresql-svgrepo-com.svg# Tech logo (PostgreSQL)
-│   ├── profile-navbar.jpg        # Navbar brand/avatar image
-│   ├── profile.webp              # Legacy/alternate profile image asset (present)
-│   ├── python-svgrepo-com.svg    # Tech logo (Python)
-│   ├── react-svgrepo-com.svg     # Tech logo (React)
-│   ├── robots.txt                # Robots file
-│   └── social_img.webp           # Social preview image asset (present)
-└── src/
-    ├── App.tsx                   # Route definitions
-    ├── main.tsx                  # React bootstrap entry
-    ├── components/
-    │   ├── Footer.tsx            # Global footer (copyright + socials)
-    │   ├── Navbar.tsx            # Global top nav (desktop/mobile + active pill)
-    │   ├── ProjectCard.tsx       # Reusable project card (Read More link)
-    │   └── Reveal.tsx            # Reusable scroll-reveal animation wrapper
-    ├── data/
-    │   └── site.ts               # Centralized content/config/data (main content source)
-    ├── layouts/
-    │   └── RootLayout.tsx        # Shared app shell + Lenis smooth scroll + scroll reset
-    ├── pages/
-    │   ├── BlogDetailPage.tsx    # Single blog post detail page (/blog/:slug)
-    │   ├── BlogPage.tsx          # Blog listing page (/blog)
-    │   ├── CvPage.tsx            # CV/Resume page (/cv)
-    │   ├── HomePage.tsx          # Landing page (/)
-    │   ├── NotFoundPage.tsx      # 404 page (*)
-    │   ├── ProjectDetailPage.tsx # Single project detail page (/projects/:slug)
-    │   ├── ProjectsPage.tsx      # Projects listing page (/projects)
-    │   ├── ServicesPage.tsx      # Services page (/services)
-    │   └── StorePage.tsx         # Store page (/store)
-    └── styles/
-        └── globals.css           # Global design system / Tailwind + custom utilities/components
+src/
+├── client/
+│   ├── admin/
+│   │   ├── AdminApp.tsx            # lazy admin root: routes, auth guard, shell, sidebar, noindex meta
+│   │   ├── admin.css               # all admin styles, every rule scoped under .admin-root
+│   │   ├── components/             # ui.tsx (Toast, Modal, ConfirmDialog, Field, guards), SortableList.tsx,
+│   │   │                           # ImagePicker.tsx, UploadPanel.tsx (optimiser UI), FormKit.tsx, CollectionList.tsx
+│   │   ├── lib/                    # adminApi.ts (fetch helpers), optimise.ts (canvas resize + WebP)
+│   │   └── pages/                  # LoginPage, DashboardPage, SettingsPage + SettingsLists, CopyPage,
+│   │                               # ProjectsPages, ServicesPages, StorePages, BlogPages, CvPage, MediaPage
+│   ├── components/                 # Navbar, Footer, ProjectCard, Reveal
+│   ├── hooks/useBootstrap.ts       # useBootstrap, useBootstrapData, useCopy
+│   ├── layouts/RootLayout.tsx      # Navbar + Outlet + Footer + Lenis + title/meta sync
+│   ├── lib/                        # api.ts (apiFetch, ApiRequestError, fetchBootstrap), queryClient.ts
+│   ├── pages/                      # Home, Projects, ProjectDetail, Services, Store, Blog, BlogDetail, Cv, NotFound
+│   ├── styles/globals.css          # original design system (unchanged)
+│   ├── App.tsx                     # routes; /admin/* lazy, outside RootLayout
+│   └── main.tsx                    # prefetch bootstrap (skipped on /admin)
+├── shared/
+│   ├── schemas.ts                  # DTO interfaces, bootstrapSchema, all input Zod schemas, media constants
+│   └── copy-defaults.ts            # 63 page-copy defaults, PAGE_COPY_GROUPS, defaultCopy, fillTemplate, formatPostDate
+└── worker/
+    ├── index.ts                    # Worker export (fetch handler)
+    ├── app.ts                      # createApp(): security headers, logging, routes, JSON 404/errors
+    ├── env.ts                      # Env bindings, AdminUser, AppEnv
+    ├── db/                         # schema.ts (Drizzle tables), client.ts
+    ├── middleware/                 # auth.ts (requireAdmin, sessionCookieName), csrf.ts, rateLimit.ts, validate.ts
+    ├── routes/
+    │   ├── public.ts               # GET /api/public/bootstrap (Cache API + ETag/304)
+    │   ├── auth.ts                 # /api/auth/github/login, /callback, /logout, /me
+    │   ├── admin/index.ts          # all /api/admin/* routes
+    │   ├── media.ts                # GET /media/:key
+    │   └── adminHtml.ts            # /admin* HTML with CSP + X-Robots-Tag
+    └── services/                   # content.ts, cache.ts, session.ts, audit.ts, slug.ts, media.ts
+migrations/0000_sloppy_gwen_stacy.sql
+scripts/                            # seed-data.ts, seed-sql.ts, seed.ts, create-test-session.ts, smoke.ts, backup.sh
+test/                               # setup.ts, helpers.ts, seed/public/auth/admin/media tests
+e2e/                                # baselines/, helpers.ts, visual.spec.ts, behaviour.spec.ts, admin.spec.ts, a11y.spec.ts
+docs/ADR/                           # 0001–0006
+.github/workflows/ci.yml
+wrangler.jsonc, vite.config.ts, vitest.config.ts, playwright.config.ts, drizzle.config.ts, eslint.config.js
 ```
 
 ---
 
-## 6) Routing / Navigation
+## 6) Routes
 
-Defined in `src/App.tsx` using `BrowserRouter`:
+### Public SPA (inside `RootLayout`)
+`/` · `/projects` · `/projects/:slug` · `/services` · `/store` · `/blog` · `/blog/:slug` · `/cv` · `*` (404)
 
-- `/` → `HomePage`
-- `/projects` → `ProjectsPage`
-- `/projects/:slug` → `ProjectDetailPage` (dynamic project detail)
-- `/services` → `ServicesPage`
-- `/store` → `StorePage`
-- `/blog` → `BlogPage`
-- `/blog/:slug` → `BlogDetailPage` (dynamic blog detail)
-- `/cv` → `CvPage`
-- `*` → `NotFoundPage`
+### Admin SPA (`/admin/*`, outside `RootLayout`, lazy-loaded chunk)
+`/admin/login` (public) · `/admin` dashboard · `/admin/settings` · `/admin/copy` · `/admin/projects` (+`/new`, `/:id`) · `/admin/services` (+`/new`, `/:id`) · `/admin/store` (+`/new`, `/:id`) · `/admin/blog` (+`/new`, `/:id`) · `/admin/cv` · `/admin/media` · other → admin 404
 
-All routes are rendered inside the shared `RootLayout` via `<Route element={<RootLayout />}>`.
-
-### Navigation items (from `src/data/site.ts`)
-1. `Home` → `/`
-2. `Projects` → `/projects`
-3. `Services` → `/services`
-4. `Store` → `/store`
-5. `Blog` → `/blog`
-6. `CV` → `/cv`
+Worker routing (`wrangler.jsonc`): `run_worker_first` = `/api/*`, `/media/*`, `/admin`, `/admin/*`; everything else from the `ASSETS` binding with SPA fallback.
 
 ---
 
-## 7) App Shell & Runtime Behavior
+## 7) API Surface
 
-### Entry (`src/main.tsx`)
-- Imports global styles: `./styles/globals.css`
-- Mounts React app into `#root` from `index.html`
-- Throws error if root element is missing: `"Root element (#root) was not found in index.html."`
-- Wraps app in `React.StrictMode`
+### Public
+- `GET /api/health` → `{ ok: true, service, time }`
+- `GET /api/public/bootstrap` → full `BootstrapDTO`; headers `Cache-Control: public, max-age=0, s-maxage=60, stale-while-revalidate=300`, `ETag`; `If-None-Match` → 304; cached in `caches.default` (write awaited before reply); `no-store` never
+- `GET /media/:key` → bytes from `media_blobs`; `Cache-Control: public, max-age=31536000, immutable`, `ETag: "<16 hex>"`, `X-Content-Type-Options: nosniff`; SVG adds `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox`; 304 on `If-None-Match` before touching D1; key regex `^[a-f0-9]{16}-[a-z0-9-]+\.[a-z0-9]+$`
 
-### Root layout (`src/layouts/RootLayout.tsx`)
-- Renders shared structure: `Navbar` + `<main><Outlet /></main>` + `Footer`
-- Initializes Lenis smooth scrolling once on mount:
-  - `duration: 1.1`
-  - `smoothWheel: true`
-  - `wheelMultiplier: 1`
-  - Runs via `requestAnimationFrame` loop
-  - Cleans up on unmount (`cancelAnimationFrame`, `lenis.destroy()`)
-- On route/pathname change, scrolls to top: `window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior })`
+### Auth (`/api/auth`)
+- `GET /github/login` → sets signed `admin_oauth_state` cookie (state + PKCE verifier, 600 s), redirects to GitHub (scope `read:user`, `allow_signup=false`); 503 `not_configured` if client id/secret missing; rate limited
+- `GET /github/callback` → verifies state, exchanges code (PKCE), fetches GitHub user, compares **numeric `id`** with `ADMIN_GITHUB_ID`; creates session row, sets `admin_session` (local) or `__Host-admin_session` (Secure, HttpOnly, SameSite=Lax, Path=/, 7 days) cookie, redirects `/admin`; failures redirect `/admin/login?error=<code>` (`oauth_failed`, `invalid_state`, `not_authorised`)
+- `POST /logout` → deletes session row + clears cookie
+- `GET /me` → `{ authenticated: boolean, user?: { githubId, githubLogin, avatarUrl } }`
 
-### Navbar behavior (`src/components/Navbar.tsx`)
-- Fixed top header.
-- Brand area links to `/` and shows:
-  - Circular image: `/profile-navbar.jpg` (alt: `Profile`)
-  - Site name (`site.name`) on small+ screens
-- Desktop: horizontal nav links; active link gets white moving "active box" (`.active-box`) positioned by measuring the active link (`top/left/width/height`).
-- Mobile: menu toggle button (`aria-label="Toggle menu"`, `aria-controls="primary-nav"`, `aria-expanded` bound to state). Icon toggles between `close` and `menu` Material Symbols.
-- Mobile menu closes when route changes or a nav link is clicked.
-- Includes desktop contact CTA button (`mailto:${site.email}`) labeled `Contact`.
-- Uses `navItems` from `src/data/site.ts`; Home link uses `end` matching for exact `/`.
+### Admin (`/api/admin/*`, `requireAdmin` + `csrfProtection` on every request)
+All mutations write `audit_log`; content mutations call `purgeBootstrapCache`. Errors: `{ error, message?, fields?, references? }`.
 
-### Footer behavior (`src/components/Footer.tsx`)
-- Shows copyright: `© {site.currentYear} {site.name}`
-- Shows social links: GitHub, LinkedIn, X (Twitter), Instagram
-- No Astrofy template credit in current footer code (credit was removed/replaced in current state).
+- Settings: `GET /settings`, `PUT /settings`
+- Page copy: `GET /copy`, `PUT /copy` (`{ values }`)
+- Dashboard: `GET /dashboard` (counts, drafts, last 10 audit rows, media usage)
+- Collections (projects, services, store, blog): `GET /<c>`, `GET /<c>/:id`, `POST /<c>`, `PUT /<c>/:id`, `PUT /<c>/:id/status`, `POST /<c>/:id/duplicate`, `DELETE /<c>/:id`, `PUT /<c>/reorder` (`{ ids }`)
+- Lists: `GET/POST /socials`, `PUT/DELETE /socials/:id`, `PUT /socials/reorder`; same for `/nav` and `/tech-logos`
+- CV: `GET /cv`; `POST /cv/{education,experience,certifications,skills}`, `PUT/DELETE /cv/<section>/:id`, `PUT /cv/<section>/reorder`
+- Media: `GET /media` (`{ items, usedBytes, quotaBytes }`), `POST /media` (multipart: `file`, optional `alt`, `width`, `height`), `PATCH /media/:id` (`{ alt }`), `DELETE /media/:id` (409 `in_use` with `references` when referenced)
+
+Validation failures return 400 `{ error: "validation_failed", fields: { field: [msg] } }`. CSRF failures return 403 `csrf_failed`.
 
 ---
 
-## 8) Design System / Styling (Current)
+## 8) Database Schema (D1, migration `0000_sloppy_gwen_stacy.sql`)
 
-### Global style source
-- `src/styles/globals.css` (imported once in `src/main.tsx`)
-- Uses Tailwind v4 via `@import "tailwindcss";` and `@theme` token for font.
-- Also uses custom utility/component classes (`@apply`) for the portfolio's visual system.
+| Table | Key columns |
+| --- | --- |
+| `site_settings` | id=1, name, first_name, role, tagline, bio, email, availability_status, hero_image, navbar_image, meta_title, meta_description, updated_at |
+| `socials` | id, platform, label, url, position, visible |
+| `nav_items` | id, label, path, position, visible |
+| `page_copy` | id, key (unique), value, updated_at |
+| `tech_logos` | id, name, image_url, position |
+| `projects` | id, slug (unique), title, description, image, badge, details (JSON), stack (JSON), live_url, status, position, created_at, updated_at |
+| `services` | id, title, description, badge, icon, status, position, created_at, updated_at |
+| `store_items` | id, slug (unique), title, description, price, old_price, image, badge, affiliate_url, status, position, created_at, updated_at |
+| `blog_posts` | id, slug (unique), title, description, published_on, image, tag, badge, content (JSON), status, position, created_at, updated_at |
+| `cv_education` | id, title, institution, location, start_year, end_year, position |
+| `cv_experience` | id, role, company, location, start_year, end_year (nullable), description, position |
+| `cv_certifications` | id, title, url, position |
+| `cv_skills` | id, name, position |
+| `media` | id (uuid), key (unique), filename, mime, size_bytes, width, height, alt, sha256 (unique), created_at |
+| `media_blobs` | media_id (PK, FK cascade), data (base64 TEXT) |
+| `sessions` | id (uuid), token_hash (unique), github_id, github_login, avatar_url, expires_at (ms), created_at |
+| `audit_log` | id, action, entity, entity_id, github_id, created_at |
 
-### Visual/theme characteristics (from globals.css)
-- Dark zinc base (`body: bg-zinc-900 text-zinc-50`)
-- Teal accent (`#2dd4bf` / teal-400 classes) used for highlights/buttons/accents
-- Inter as default sans font
-- Gradient headline text style (`.headline-1`, `.headline-2`)
-- Reusable classes include: `.container`, `.section`, `.img-box`, `.img-cover`, `.btn`, `.btn-primary`, `.btn-outline`, `.btn-secondary`, `.navbar`, `.nav-link`, `.active-box`, `.card-surface`, `.reveal-up`, `.menu-btn`, `.label`, `.text-field`
-- Material Symbols helper class: `.material-symbols-rounded`
-- Lenis base CSS rules included
-- Selection color customized to teal-tinted highlight
-
-### Notes
-- The design system is the visual foundation ("UI soul") and is intentionally reused across pages.
-- Some components use direct Tailwind utility classes in JSX in addition to globals.css classes.
-
----
-
-## 9) Data / Content Model (Centralized)
-
-Primary source: `src/data/site.ts`
-
-### Exported types
-- `NavItem = { label: string; path: string; }`
-- `Project = { slug: string; title: string; description: string; image: string; badge?: string; details: string[]; stack: string[]; liveUrl?: string; }`
-- `StoreItem = { slug: string; title: string; description: string; price: string; oldPrice: string; image: string; badge?: string; affiliateUrl: string; }`
-- `BlogPost = { slug: string; title: string; description: string; date: string; image: string; tag?: string; badge?: string; content: string[]; }`
-
-### Exported data objects/arrays
-- `site` (identity/contact/socials + `currentYear` getter)
-- `navItems` (6 nav items)
-- `projects` (5 placeholder projects)
-- `services` (4 placeholder services; inline object array, no exported type alias)
-- `storeItems` (3 placeholder store items)
-- `blogPosts` (3 placeholder posts)
-
-### Important implementation detail
-- `site.currentYear` is a getter (`return new Date().getFullYear();`) used by Footer.
+Indexes on `(status, position)` for projects/services/store_items/blog_posts.
 
 ---
 
-## 10) Hardcoded Static Texts & Values (Comprehensive)
+## 9) Auth Flow
 
-This section lists hardcoded/static content and key values currently present in the codebase.
+1. `/admin/login` → “Continue with GitHub” → `loginWithGitHub(next)` stores `next` in `sessionStorage` and navigates to `/api/auth/github/login`.
+2. Worker sets signed state+PKCE cookie, redirects to GitHub.
+3. GitHub redirects to `/api/auth/github/callback`; Worker validates state, exchanges code, loads GitHub user, checks `String(user.id) === ADMIN_GITHUB_ID`.
+4. Session row created (token stored hashed), cookie set (`admin_session` on localhost/127.0.0.1, `__Host-admin_session` otherwise — chosen by `PUBLIC_ORIGIN`), redirect `/admin`.
+5. Admin shell calls `/api/auth/me`. Unauthenticated → redirect `/admin/login?next=<path>`; authenticated → returns to stored `next` path.
+6. Any admin API 401 dispatches `admin:unauthorized`; the shell clears `["admin","me"]` and redirects to login with `next`.
+7. Logout deletes the session row and cookie.
 
-### A. `index.html` (static document metadata/assets)
-- `<html lang="en">`
-- Meta description: `Personal portfolio of Shahriar Tamjid, a Systems Architect focused on scalable data-intensive systems.`
-- Meta author: `Shahriar Tamjid`
-- Favicon link: `/favicon.ico` (`type="image/svg+xml"` attribute is present in tag)
-- Google Fonts (Inter): `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap`
-- Material Symbols Rounded stylesheet: `https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0`
-- Page title: `Shahriar Tamjid`
-- Root mount node: `<div id="root"></div>`
-
-### B. `src/data/site.ts` (main content/config values)
-
-#### `site`
-- `name`: `"Shahriar Tamjid"`
-- `firstName`: `"Tamjid"`
-- `role`: `"Systems Architect"`
-- `tagline`: `"Building scalable systems with clean, reliable engineering."`
-- `bio`: `"I build full-stack applications and engineer the data-intensive systems behind them. Passionate about system design, backend architecture, and building the data and cloud infrastructure that powers modern software."`
-- `email`: `"shahriartamjid@gmail.com"`
-- `location`: `"Available for work"`
-- `socials.github`: `"https://github.com/shahriar-tamjid"`
-- `socials.linkedin`: `"https://www.linkedin.com/in/shahriar-tamjid"`
-- `socials.twitter`: `"https://twitter.com/tamjidlive"`
-- `socials.instagram`: `"https://instagram.com/tamjidlive"`
-
-#### `navItems`
-- `Home` → `/`
-- `Projects` → `/projects`
-- `Services` → `/services`
-- `Store` → `/store`
-- `Blog` → `/blog`
-- `CV` → `/cv`
-
-#### `projects` (5 items)
-Common placeholder description (used by all 5):
-- `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."`
-
-Common image for all projects: `/post_img.webp`
-Common live URL for all projects: `#`
-
-1. `demo-project-1` — `Demo Project 1` — badge `NEW`
-   - Details:
-     - `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. This page is a placeholder for a full project case study."`
-     - `"You can describe the problem, your approach, architecture decisions, and the outcome here. Keep it clear and focused on impact."`
-     - `"Add links to the live demo, repository, or documentation when the project is ready to share."`
-   - Stack: `React`, `TypeScript`, `Node.js`
-2. `demo-project-2` — `Demo Project 2` — no badge
-   - Details:
-     - `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. This page is a placeholder for a full project case study."`
-     - `"Use this space to explain the technical challenges, the solution you built, and what you learned from the project."`
-   - Stack: `API Design`, `Backend`, `PostgreSQL`
-3. `demo-project-3` — `Demo Project 3` — badge `FOSS`
-   - Details:
-     - `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. This page is a placeholder for a full project case study."`
-     - `"Highlight open-source contributions, community impact, and the engineering decisions behind the project."`
-   - Stack: `Open Source`, `Tooling`, `DX`
-4. `demo-project-4` — `Demo Project 4` — no badge
-   - Details:
-     - `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. This page is a placeholder for a full project case study."`
-     - `"Describe the system design, performance considerations, and reliability improvements delivered by this project."`
-   - Stack: `System Design`, `Performance`, `Scalability`
-5. `demo-project-5` — `Demo Project 5` — no badge
-   - Details:
-     - `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. This page is a placeholder for a full project case study."`
-     - `"Use this page to document the product goals, implementation details, and measurable outcomes."`
-   - Stack: `Product`, `Engineering`, `UX`
-
-#### `services` (4 items)
-Common placeholder description:
-- `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."`
-
-Items:
-- `Service 1` (badge `NEW`)
-- `Service 2`
-- `Service 3` (badge `NEW`)
-- `Service 4`
-
-#### `storeItems` (3 items)
-Common image: `/itemPreview.webp`
-Common old price: `$25.5`
-Common description:
-- `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."`
-
-Items:
-1. `demo-item-1` — `Demo Item 1` — `$15` / `$25.5` — badge `Featured` — affiliate `https://example.com/affiliate/demo-item-1`
-2. `demo-item-2` — `Demo Item 2` — `$10` / `$25.5` — no badge — affiliate `https://example.com/affiliate/demo-item-2`
-3. `demo-item-3` — `Demo Item 3` — `$15` / `$25.5` — no badge — affiliate `https://example.com/affiliate/demo-item-3`
-
-#### `blogPosts` (3 items)
-Common image: `/post_img.webp`
-Common description:
-- `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."`
-
-1. `demo-post-1` — `Demo Post 1` — date `Sep 10 2022` — tag `tokio`
-   - Content:
-     - `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. This is a placeholder for the full blog post content."`
-     - `"Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."`
-     - `"Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Replace this with your real article when ready."`
-2. `demo-post-2` — `Demo Post 2` — date `Sep 11 2022`
-   - Content:
-     - `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. This is a placeholder for the full blog post content."`
-     - `"Use this page to share technical insights, lessons learned, or project breakdowns. Keep the writing clear and practical."`
-3. `demo-post-3` — `Demo Post 3` — date `Sep 12 2022` — badge `Demo badge`
-   - Content:
-     - `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. This is a placeholder for the full blog post content."`
-     - `"You can structure posts with sections, code examples, and key takeaways. This template keeps the layout clean and readable."`
-
-### C. `src/pages/HomePage.tsx` (hardcoded UI/content values)
-- Tech logo strip (ordered list, hardcoded in page):
-  1. `AWS` → `/aws-svgrepo-com.svg`
-  2. `Python` → `/python-svgrepo-com.svg`
-  3. `PostgreSQL` → `/postgresql-svgrepo-com.svg`
-  4. `Laravel` → `/laravel-svgrepo-com.svg`
-  5. `React` → `/react-svgrepo-com.svg`
-- Hero CTA labels/links:
-  - `Let's Connect` (mailto link to `site.email`)
-  - `Research Works` → `https://shahriar-tamjid.github.io/` (external link, new tab)
-  - `View Projects` → `/projects`
-- Hero image: `/portfolio-pic.jpg` (alt: ``Portrait of ${site.name}``)
-- Section labels/headings/text:
-  - `Work`
-  - `Featured projects`
-  - `See all`
-  - `A selection of projects showcasing my focus on solid engineering and practical solutions.`
-  - `Writing`
-  - `Latest from the blog`
-  - `All posts`
-- Blog card button label: `Read More`
-- Icon text values used: `arrow_outward`, `arrow_forward`
-- Aria label: `Technologies I work with`
-- Section IDs: `projects-heading`, `blog-heading`
-
-### D. `src/components/Navbar.tsx`
-- Brand image: `/profile-navbar.jpg` (alt: `Profile`)
-- Fallback/brand text: `{site.name}`
-- Menu button aria-label: `Toggle menu`
-- Menu icon text toggles: `close` / `menu`
-- Nav aria-label: `Primary`
-- Contact CTA text: `Contact`
-
-### E. `src/components/Footer.tsx`
-- Copyright text pattern: `© {site.currentYear} {site.name}`
-- Social labels: `GitHub`, `LinkedIn`, `X (Twitter)`, `Instagram`
-
-### F. `src/components/ProjectCard.tsx`
-- CTA label: `Read More`
-- Icon: `arrow_forward`
-- Badge examples come from data (`NEW`, `FOSS`)
-
-### G. `src/pages/ProjectsPage.tsx`
-- Eyebrow: `Portfolio`
-- Heading: `Projects`
-- Intro: `A collection of work and experiments. (Placeholder content — update with your real projects.)`
-- Group headings (both): `Projects Header`
-- Layout split: first 2 projects in group 1, remaining projects in group 2
-
-### H. `src/pages/ProjectDetailPage.tsx`
-- Not-found state:
-  - Eyebrow: `Project`
-  - Heading: `Project not found`
-  - Message: `The project you're looking for doesn't exist.`
-  - Button: `Back to projects`
-- Detail page labels:
-  - Back link text: `Back to projects`
-  - Eyebrow: `Project`
-  - Section heading: `Project overview`
-  - Stack label: `Tech / Focus`
-  - Primary action: `Visit Project` (shown only if `project.liveUrl` exists)
-  - Secondary action: `All Projects`
-- Icons: `arrow_back`, `arrow_outward`
-
-### I. `src/pages/ServicesPage.tsx`
-- Eyebrow: `What I do`
-- Heading: `Services`
-- Intro: `Placeholder service offerings. Replace these with your real services.`
-- Service icon (Material Symbol): `terminal`
-
-### J. `src/pages/StorePage.tsx`
-- Eyebrow: `Shop`
-- Heading: `Store`
-- Intro: `Placeholder store items. Replace with your real products and affiliate links.`
-- CTA button label: `Get It Now!`
-- CTA icon: `arrow_outward`
-- Affiliate link attributes: `target="_blank" rel="noopener noreferrer sponsored"`
-
-### K. `src/pages/BlogPage.tsx`
-- Eyebrow: `Writing`
-- Heading: `Blog`
-- Intro: `Thoughts, notes, and write-ups. (Placeholder posts for now.)`
-- CTA label: `Read More`
-- Tag display format: `#${post.tag}`
-- Icon: `arrow_forward`
-
-### L. `src/pages/BlogDetailPage.tsx`
-- Not-found state:
-  - Eyebrow: `Blog`
-  - Heading: `Post not found`
-  - Message: `The blog post you're looking for doesn't exist.`
-  - Button: `Back to blog`
-- Detail page labels:
-  - Back link: `Back to blog`
-  - Eyebrow: `Blog`
-  - Footer action: `All posts`
-- Tag display format: `#${post.tag}`
-- Icon: `arrow_back`
-
-### M. `src/pages/CvPage.tsx` (contains local hardcoded CV data)
-- Eyebrow: `Resume`
-- Heading: `Curriculum Vitae`
-- Section headings: `Profile`, `Education`, `Experience`, `Certifications`, `Skills`
-
-#### Education (hardcoded array)
-1. `B.Sc. in Computer Science and Engineering` — `2019 to 2023 at Notre Dame University Bangladesh, Dhaka, Bangladesh`
-2. `Higher Secondary Certificate (HSC)` — `2017 to 2019 at Notre Dame College, Dhaka, Bangladesh`
-3. `Secondary School Certificate (SSC)` — `2007 to 2017 at St. Gregory's High School & College, Dhaka, Bangladesh`
-
-#### Experience (hardcoded array)
-1. `Software Engineer II` — `From 2025 to Present at Pridesys IT Ltd., Dhaka, Bangladesh`
-   - Description: `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."`
-2. `Software Engineer I` — `From 2023 to 2025 at Pridesys IT Ltd., Dhaka, Bangladesh`
-   - Description: `"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."`
-
-#### Certifications (hardcoded array)
-- `Certification Name (with link)`
-- `Certification Name (with link)`
-- Links currently point to `#`
-
-#### Skills (hardcoded array)
-- `AWS`, `Python`, `PostgreSQL`, `React (TypeScript)`, `Laravel (Rust)`, `Git`, `Docker`, `Kubernetes`, `Terraform`, `Redis`, `Apache Spark`, `Apache Airflow`, `Apache Kafka`, `dbt`, `Rust`
-- A commented-out placeholder line also exists: `// const skills = Array.from({ length: 15 }, () => "Skill Name");`
-
-### N. `src/pages/NotFoundPage.tsx`
-- Eyebrow: `404`
-- Heading: `Page not found`
-- Message: `The page you're looking for doesn't exist or has been moved.`
-- Button: `Go home` (links to `/`)
-
-### O. `src/main.tsx`
-- Error string: `"Root element (#root) was not found in index.html."`
-
-### P. Accessibility / UI attribute strings (hardcoded)
-- `aria-label="Toggle menu"`
-- `aria-controls="primary-nav"`
-- `aria-label="Primary"`
-- `aria-label="Technologies I work with"`
-- `aria-hidden="true"` used on decorative icons/shapes
-- Image alts include: `Profile`, project/blog titles, ``Portrait of ${site.name}``
+Rate limit: in-memory 20 requests/min per IP on login and callback.
 
 ---
 
-## 11) Page-by-Page Behavior Summary
+## 10) Media Pipeline
 
-### Home (`/`)
-- Hero with availability/location pill, intro headline (`Hi, I'm {firstName}` + role), bio, CTA buttons (email, external research link, projects link).
-- Tech logo strip (single row): AWS, Python, PostgreSQL, Laravel, React.
-- Featured projects section: shows first 3 projects from `projects` using `ProjectCard`.
-- Latest blog section: shows all `blogPosts` (currently 3) with inline cards and `Read More` links to detail pages.
+- Client optimiser (`src/client/admin/lib/optimise.ts`): `createImageBitmap` → canvas resize (max edge 1600) → WebP at q 0.82 (steps 0.72/0.62/0.5 to reach ≤ 400 KB; shrinks edge 25 % if still too big) → SVG/GIF pass through → keep original only if ≤ 1.5 MB → if re-encode is larger, keep original.
+- Upload: `UploadPanel` (drag/drop or file input) → `uploadMediaWithProgress` (XHR with progress) → `POST /api/admin/media`.
+- Server: size cap `MEDIA_MAX_BYTES = 1_500_000`; magic-byte sniff (JPEG/PNG/WebP/AVIF/GIF/SVG); SHA-256 dedupe returns existing row (`deduplicated: true`); quota 300 MB (`MEDIA_QUOTA_BYTES`, 80 % warn); key `<sha256[0:16]>-<sanitised-name>`; batch insert `media` + `media_blobs`.
+- References checked on delete: `site_settings.hero_image/navbar_image`, `projects.image`, `store_items.image`, `blog_posts.image`, `tech_logos.image_url`.
 
-### Projects (`/projects`)
-- Listing page with intro.
-- Two grouped sections (both labeled `Projects Header`).
-- Group 1 renders `projects.slice(0, 2)`.
-- Group 2 renders `projects.slice(2)`.
-- Uses `ProjectCard` for each project.
-
-### Project Detail (`/projects/:slug`)
-- Looks up project by `slug` from `projects` array.
-- If not found: shows "Project not found" message and back link.
-- If found: shows back link, title, badge, description, hero image, overview paragraphs, stack chips, optional "Visit Project" external link, and "All Projects" link.
-
-### Services (`/services`)
-- Simple grid of service cards from `services` array.
-- Each card shows terminal icon, optional badge, title, description.
-
-### Store (`/store`)
-- Grid of store items from `storeItems`.
-- Each card shows image, title, optional badge, description, current price, old price (strikethrough), and `Get It Now!` affiliate CTA.
-- Affiliate CTA opens in new tab with `rel="noopener noreferrer sponsored"`.
-
-### Blog (`/blog`)
-- Grid of blog post cards from `blogPosts`.
-- Each card shows image, date, optional tag (`#tag`), optional badge, title, description, and `Read More` link to detail page.
-
-### Blog Detail (`/blog/:slug`)
-- Looks up post by `slug` from `blogPosts`.
-- If not found: shows "Post not found" message and back link.
-- If found: shows back link, title, date/tag/badge, description, hero image, full content paragraphs, and `All posts` button.
-
-### CV (`/cv`)
-- Renders Profile (uses `site.bio`), Education timeline, Experience timeline, Certifications list, Skills list.
-- CV data (except profile bio) is hardcoded locally in `CvPage.tsx`, not in `site.ts`.
-
-### 404 (`*`)
-- Simple not-found page with `Go home` button.
+Styling rule: `globals.css` is unchanged; all admin CSS lives in `src/client/admin/admin.css` with every selector under `.admin-root`. Public entry chunk before CMS: `index-*.js` 440.24 kB (gzip 136.50 kB); after: ~475 kB (gzip ~147 kB), with the admin split into lazy chunks (`AdminApp-*`, pages, `SortableList-*`, `admin.css` separate).
 
 ---
 
-## 12) Components (Reusable)
+## 11) Tests
 
-### `Reveal.tsx`
-- Reusable Motion wrapper (`motion.div`).
-- Props: `children`, `className`, `delay` (default `0`), `y` (default `24`), plus other `motion.div` props.
-- Animation: fade/slide in on viewport enter (`opacity 0->1`, `y -> 0`), once only, viewport margin `-80px`, duration `0.7`, custom ease.
-
-### `ProjectCard.tsx`
-- Reusable card for project listings.
-- Props: `title`, `description`, `image`, `badge?`, `to`.
-- Includes hover lift (Motion + CSS transition), image zoom on hover, optional badge, and `Read More` link.
-
-### `Navbar.tsx`
-- Global responsive navigation with mobile toggle and desktop active-pill indicator.
-
-### `Footer.tsx`
-- Global footer with copyright and social links.
+- **Vitest** (`vitest.config.ts`, Workers plugin, `test/setup.ts` applies migrations + seed once): `seed.test.ts`, `public.test.ts`, `auth.test.ts` (fetch stub for GitHub), `admin.test.ts` (CRUD, validation, reorder, status, duplicate, audit, purge, CV), `media.test.ts` (upload, spoof, oversize, dedupe, quota, delete-in-use, SVG CSP, 304, list never selects blobs).
+- **Playwright** (`playwright.config.ts`, preview server on 4173, projects mobile 390×844 / tablet 820×1180 / desktop 1440×900, `workers: 1`): `visual.spec.ts` (9 routes per viewport, `maxDiffPixelRatio 0.002`), `behaviour.spec.ts`, `admin.spec.ts` (desktop only, restore after each test), `a11y.spec.ts` (desktop only, axe serious/critical = fail).
+- **Test session helper:** `scripts/create-test-session.ts` inserts a session into local D1 only and prints the cookie; no bypass exists in Worker code.
+- **CI:** `.github/workflows/ci.yml` — `npm ci`, `db:reset:local`, lint, typecheck, vitest, build, Playwright Chromium, full Playwright suite on PRs/pushes.
 
 ---
 
-## 13) Public Assets (Current)
+## 12) Environment / Bindings
 
-Files in `public/`:
-- `aws-svgrepo-com.svg` (AWS logo; dark text fill adjusted to `#F4F4F5` for dark background; orange smile `#FF9900`)
-- `favicon.ico` (referenced by `index.html`)
-- `favicon.svg` (React logo SVG; present as asset)
-- `itemPreview.webp` (store placeholder)
-- `laravel-svgrepo-com.svg`
-- `portfolio-pic.jpg` (used by Home hero)
-- `post_img.webp` (used by projects/blog placeholders)
-- `postgresql-svgrepo-com.svg`
-- `profile-navbar.jpg` (used by Navbar brand)
-- `profile.webp` (present, not currently referenced by code)
-- `python-svgrepo-com.svg`
-- `react-svgrepo-com.svg`
-- `robots.txt`
-- `social_img.webp` (present, not currently referenced by code)
+| Name | Kind | Local | Remote |
+| --- | --- | --- | --- |
+| `DB` | D1 binding | local D1 (`.wrangler/state/v3/d1`) | `portfolio-db` (`d9db8a4d-9b9f-49fd-ad68-16f17f47a606`) |
+| `ASSETS` | Fetcher | dist/client via plugin | uploaded assets |
+| `GITHUB_CLIENT_ID` | var | dev OAuth app id | `Ov23lim5UQCWXf4okFrL` (production OAuth app) |
+| `GITHUB_CLIENT_SECRET` | secret | `.dev.vars` | `wrangler secret put GITHUB_CLIENT_SECRET` |
+| `ADMIN_GITHUB_ID` | var | `.dev.vars` | `65736523` |
+| `SESSION_SECRET` | secret | `.dev.vars` | `wrangler secret put SESSION_SECRET` |
+| `PUBLIC_ORIGIN` | var | `http://localhost:5173` | `https://shahriar-tamjid-portfolio.shahriartamjid.workers.dev` |
+
+`.dev.vars` is gitignored. Note: `wrangler deploy` uploads the config generated by the last `npm run build` (`dist/server`), so rebuild after changing `wrangler.jsonc` vars.
 
 ---
 
-## 14) Styling / UX Notes & Implementation Details
+## 13) Deployment & Operations
 
-- Smooth scrolling is implemented with Lenis in `RootLayout` (not CSS-only smooth scroll behavior for the main experience).
-- Route changes reset scroll to top manually.
-- Home hero image uses `fetchPriority="high"` and explicit width/height.
-- Project/blog/store images use `loading="lazy"`.
-- External links generally use `target="_blank"` + `rel="noopener noreferrer"`; store affiliate CTA also includes `sponsored`.
-- The project uses a mix of centralized data (`site.ts`) and some page-local hardcoded content (notably Home tech logo array and most CV content).
-- `site.ts` contains a comment `// placeholder contact (kept as placeholder)` on email even though the email value is currently a real-looking address (`shahriartamjid@gmail.com`).
+```bash
+npm run build && npx wrangler deploy
+npx tsx scripts/smoke.ts https://shahriar-tamjid-portfolio.shahriartamjid.workers.dev
+./scripts/backup.sh
+```
 
----
-
-## 15) Known Quirks / Things an Agent Should Know
-
-- **Stale README:** `README.md` does not fully match current code/content (this file is the accurate reference).
-- **Dirty git state:** migration from Astro to React is reflected in git status (many deletions + new files).
-- **Favicon mismatch note:** `index.html` links to `/favicon.ico`; `public/favicon.svg` also exists (React icon). If you want SVG favicon behavior, update `index.html` link.
-- **Some assets unused by code:** `profile.webp`, `social_img.webp`, possibly `favicon.svg` depending on favicon choice.
-- **CV data is local to `CvPage.tsx`** (not centralized in `site.ts`), unlike projects/blog/store/nav/site identity.
-- **Home tech logos are local to `HomePage.tsx`** (not in `site.ts`).
-- **Projects page group headings are placeholders** (`Projects Header` repeated).
-- **Many projects/blog/store/services values are placeholder Lorem Ipsum/demo content**.
-- **All project `liveUrl` values are currently `#`**.
-- **No tests/lint script configured** in `package.json` (only `dev`, `build`, `preview`).
-- **No router basename / deployment config customization** in Vite config; default Vite SPA setup.
-- **TypeScript settings:** strict is on, but `noUnusedLocals`/`noUnusedParameters` are disabled.
+See `README.md` for full deployment, backup/restore, free-tier limits and troubleshooting.
 
 ---
 
-## 16) Quick "Where to Edit" Guide
+## 14) Known Quirks
 
-- **Site identity / social links / nav / projects / store / blog data:** `src/data/site.ts`
-- **Home hero text/buttons + tech logo strip:** `src/pages/HomePage.tsx`
-- **CV content (education/experience/certifications/skills):** `src/pages/CvPage.tsx`
-- **Global layout / smooth scroll / scroll-to-top:** `src/layouts/RootLayout.tsx`
-- **Navbar / footer:** `src/components/Navbar.tsx`, `src/components/Footer.tsx`
-- **Project card UI:** `src/components/ProjectCard.tsx`
-- **Animations:** `src/components/Reveal.tsx` (and Motion usage in cards)
-- **Global styles/design tokens/classes:** `src/styles/globals.css`
-- **Routes:** `src/App.tsx`
-- **HTML metadata/fonts/title:** `index.html`
-- **Static images/icons:** `public/`
-
----
-
-## 17) Source-of-Truth Files (for fast onboarding)
-
-If an agent reads only a few files first, read these in order:
-1. `package.json`
-2. `src/App.tsx`
-3. `src/layouts/RootLayout.tsx`
-4. `src/data/site.ts`
-5. `src/pages/HomePage.tsx`
-6. `src/components/Navbar.tsx`
-7. `src/components/Footer.tsx`
-8. `src/components/ProjectCard.tsx`
-9. `src/pages/ProjectDetailPage.tsx`
-10. `src/pages/BlogDetailPage.tsx`
-11. `src/pages/CvPage.tsx`
-12. `src/styles/globals.css`
-13. `index.html`
-
-This gives a complete understanding of structure, routing, content model, UI behavior, and styling.
+- `@cloudflare/vite-plugin` pinned to 1.72.3 (v2 changes config format).
+- `@cloudflare/vitest-plugin` replaces `@cloudflare/vitest-pool-workers` (Vitest 5 support); no `fetchMock` — tests stub `globalThis.fetch`.
+- `style`/`className` inline styles are used in admin TSX alongside `admin.css`.
+- Admin E2E mutates local D1 and restores every change; a killed run may need `npm run db:reset:local`.
+- The public home shows `availabilityStatus`, `firstName`, `role`, `bio` from settings; `tagline` is stored and editable but not rendered on the public site (same as the original site).
+- Base64 media means the 1.5 MB cap is 1,500,000 bytes (D1 value limit 2,000,000); see ADR 0004 for the R2 migration path.
+- Bootstrap responses use `stale-while-revalidate` for shared caches; the browser client fetches with `cache: "no-cache"` so it always revalidates with the ETag.
+- Tags (`v*`) and pushes are manual; work is on `feat/cms`.
