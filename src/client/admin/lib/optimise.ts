@@ -12,7 +12,8 @@
 export const OPTIMISE_MAX_EDGE = 1600;
 export const OPTIMISE_QUALITY = 0.82;
 export const OPTIMISE_TARGET_BYTES = 400 * 1024;
-export const MEDIA_MAX_BYTES = Math.floor(1.5 * 1024 * 1024);
+// Same value as MEDIA_MAX_BYTES in @shared/schemas: 1.5 MB (1,500,000 bytes).
+export const MEDIA_MAX_BYTES = 1_500_000;
 
 export interface OptimiseResult {
   /** File to upload when the user keeps the optimised version. */

@@ -107,7 +107,7 @@ export default function DashboardPage() {
         {data.recentAudit.length === 0 ? (
           <p className="admin-subtitle">No changes recorded yet.</p>
         ) : (
-          <div className="admin-table-wrap">
+          <div className="admin-table-wrap" tabIndex={0} role="region" aria-label="Recent changes table">
             <table className="admin-table">
               <thead>
                 <tr>

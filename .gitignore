@@ -39,3 +39,4 @@ blob-report/
 
 # Generated seed SQL
 .seed/
+backups/

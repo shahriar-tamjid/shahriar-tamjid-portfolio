@@ -19,8 +19,13 @@ export const MIME_TYPES = [
   "image/svg+xml",
 ] as const;
 
-/** Hard server cap for one uploaded file (1.5 MB). */
-export const MEDIA_MAX_BYTES = 1.5 * 1024 * 1024;
+/**
+ * Hard server cap for one uploaded file: 1.5 MB (1,500,000 bytes).
+ * The image bytes are stored as base64 TEXT in D1, whose value size limit is
+ * 2,000,000 bytes; 1,500,000 raw bytes becomes exactly 2,000,000 base64 chars.
+ * See docs/ADR/0004-image-storage-in-d1.md.
+ */
+export const MEDIA_MAX_BYTES = 1_500_000;
 /** Soft quota for all media stored in D1 (300 MB). */
 export const MEDIA_QUOTA_BYTES = 300 * 1024 * 1024;
 /** Warn threshold (80 % of the quota). */

@@ -184,7 +184,7 @@ function MediaCard({ item, onDelete }: { item: MediaDTO; onDelete: () => void })
       <div className="admin-stack" style={{ padding: "0.75rem", gap: "0.55rem" }}>
         <div>
           <p style={{ fontSize: "0.82rem", fontWeight: 500, overflowWrap: "anywhere" }}>{item.filename}</p>
-          <p style={{ fontSize: "0.72rem", color: "rgb(250 250 250 / 0.45)" }}>
+          <p style={{ fontSize: "0.72rem", color: "rgb(250 250 250 / 0.68)" }}>
             {formatBytes(item.sizeBytes)}
             {item.width && item.height ? ` · ${item.width}×${item.height}` : ""} · {item.mime.replace("image/", "")}
           </p>
