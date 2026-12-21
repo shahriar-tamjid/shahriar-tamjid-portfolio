@@ -47,18 +47,35 @@ Key decisions are in `docs/ADR/`:
 
 ---
 
-## Local setup
+## Local setup (macOS and Windows)
 
-Requirements: Node.js 20+ (22 recommended), npm, Chromium for Playwright (`npx playwright install chromium`).
+Requirements: Node.js 20+ (22 recommended), npm, git, and Chromium for Playwright.
+
+Both systems use the same commands. On Windows, run them in Git Bash (the `db:reset:local` script uses `rm -rf`).
 
 ```bash
-npm install
-cp .dev.vars.example .dev.vars   # fill in values (see the table below)
+git clone https://github.com/shahriar-tamjid/shahriar-tamjid-portfolio.git
+cd shahriar-tamjid-portfolio
+git checkout feat/cms
+npm ci
+npx playwright install chromium
+cp .dev.vars.example .dev.vars   # fill in the values (see the table below)
 npm run db:reset:local           # create local D1, apply migrations, seed content
 npm run dev                      # http://localhost:5173 (site + API + /admin)
 ```
 
-Local `/admin` sign-in needs a **development** GitHub OAuth App with callback `http://localhost:5173/api/auth/github/callback` (see Checkpoint E in `AGENT_BUILD_PROMPT.md`). Without it you can still work on the admin UI by inserting a local session:
+Notes for each system:
+
+- **macOS:** `npx playwright install chromium` is enough; you do not need `--with-deps`. If Node.js is missing, install it with `brew install node@22` or from nodejs.org.
+- **Windows:** use Git Bash, not PowerShell or cmd, for the copy, reset and test scripts. `npm run dev` and `npm run preview` also work from Git Bash.
+- **Both:** copy the `.dev.vars` file from your other machine by hand (it is gitignored and never goes through git), or create the values again as described below. Do not commit it.
+
+Local `/admin` sign-in needs a **development** GitHub OAuth App:
+
+- Homepage URL: `http://localhost:5173`
+- Authorization callback URL: `http://localhost:5173/api/auth/github/callback`
+
+Put its client ID and client secret in `.dev.vars`. The production OAuth App (in `wrangler.jsonc`) only accepts the live callback URL, so it will not work on localhost. Without a dev app you can still work on the admin UI by inserting a local session:
 
 ```bash
 npx tsx scripts/create-test-session.ts          # prints: admin_session=<token>
@@ -132,8 +149,8 @@ Example: a new "testimonials" collection.
 ## Deployment (Cloudflare, free tier)
 
 ```bash
-npx wrangler login                       # once
-npx wrangler d1 create portfolio-db      # copy the database_id into wrangler.jsonc
+npx wrangler login                       # once per machine (same Cloudflare account)
+npx wrangler d1 create portfolio-db      # copy the database_id into wrangler.jsonc (already done)
 npx wrangler d1 migrations apply portfolio-db --remote
 npm run db:seed:remote
 npm run build && npx wrangler deploy     # prints https://<name>.<subdomain>.workers.dev

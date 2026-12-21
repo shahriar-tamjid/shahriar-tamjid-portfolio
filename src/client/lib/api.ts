@@ -3,10 +3,10 @@ import type { ApiErrorDTO, BootstrapDTO, MediaUsageDTO } from "@shared/schemas";
 /**
  * Small typed fetch wrapper for the Worker API.
  *
- * Note: the Worker's Hono app exports `AppType` for RPC (`hc<AppType>`), but
- * importing it into the client type graph would pull Workers-only globals
+ * Note: the client could not use Hono RPC (`hc<AppType>`) because importing
+ * the Worker app's type graph would pull Workers-only globals
  * (D1Database, Fetcher) into the browser build. The client therefore uses
- * the shared DTO types and Zod schemas directly (see ADR 0005).
+ * the shared DTO types and Zod schemas directly (see ADR 0006).
  */
 export class ApiRequestError extends Error {
   status: number;

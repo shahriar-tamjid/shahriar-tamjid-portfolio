@@ -9,7 +9,7 @@ The build prompt suggested sharing the Hono route types with the client through 
 
 ## Decision
 
-- The Worker still exports `AppType` from `src/worker/app.ts` for future use.
+- The Worker does not export an RPC type (`hc<AppType>`).
 - The browser client uses a small typed wrapper (`src/client/lib/api.ts`: `apiFetch`, `ApiRequestError`) plus the shared DTO interfaces and Zod schemas in `src/shared/schemas.ts`.
 - The admin client wraps that with `src/client/admin/lib/adminApi.ts` (`adminFetch`, resource helpers, upload with progress).
 

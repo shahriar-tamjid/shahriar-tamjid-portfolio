@@ -28,8 +28,6 @@ export const MIME_TYPES = [
 export const MEDIA_MAX_BYTES = 1_500_000;
 /** Soft quota for all media stored in D1 (300 MB). */
 export const MEDIA_QUOTA_BYTES = 300 * 1024 * 1024;
-/** Warn threshold (80 % of the quota). */
-export const MEDIA_WARN_BYTES = MEDIA_QUOTA_BYTES * 0.8;
 
 // ---------------------------------------------------------------------------
 // Validation helpers
