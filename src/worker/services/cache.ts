@@ -27,7 +27,10 @@ export function toHex(buffer: ArrayBuffer): string {
  * Schedule background work with `waitUntil` when an ExecutionContext exists
  * (it does not when the app is called directly in tests).
  */
-export function safeWaitUntil(ctx: { executionCtx?: ExecutionContext }, promise: Promise<unknown>): void {
+export function safeWaitUntil(
+  ctx: { executionCtx?: { waitUntil(promise: Promise<unknown>): void } },
+  promise: Promise<unknown>
+): void {
   try {
     const executionCtx = ctx.executionCtx;
     if (executionCtx) executionCtx.waitUntil(promise);
