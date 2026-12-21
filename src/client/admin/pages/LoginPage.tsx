@@ -21,9 +21,7 @@ export default function LoginPage() {
   return (
     <div className="admin-login-wrap">
       <main className="admin-card admin-login-card admin-stack" style={{ alignItems: "center" }}>
-        <span className="admin-brand-mark" aria-hidden="true">
-          ST
-        </span>
+        <img className="admin-brand-mark" src="/favicon.ico" alt="" width={32} height={32} aria-hidden="true" />
         <p className="admin-eyebrow" style={{ margin: 0 }}>
           Portfolio CMS
         </p>
