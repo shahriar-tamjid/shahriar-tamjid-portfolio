@@ -53,15 +53,12 @@
 }
 
 .admin-root .admin-brand-mark {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 2rem;
   height: 2rem;
-  border-radius: 0.75rem;
-  background: #2dd4bf;
-  color: #09090b;
-  font-weight: 700;
-  font-size: 0.8rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .admin-root .admin-nav-link {

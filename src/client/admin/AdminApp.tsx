@@ -173,9 +173,7 @@ function AdminShell() {
     <div className="admin-shell">
       <aside id="admin-sidebar" className={`admin-sidebar${menuOpen ? " is-open" : ""}`} aria-label="Admin navigation">
         <Link to="/admin" className="admin-brand">
-          <span className="admin-brand-mark" aria-hidden="true">
-            ST
-          </span>
+          <img className="admin-brand-mark" src="/favicon.ico" alt="" width={32} height={32} aria-hidden="true" />
           <span>Portfolio CMS</span>
         </Link>
         <nav aria-label="Admin sections" style={{ display: "flex", flexDirection: "column", gap: "0.2rem" }}>
@@ -218,9 +216,7 @@ function AdminShell() {
       <div className="admin-main">
         <div className="admin-mobile-bar">
           <Link to="/admin" className="admin-brand" style={{ padding: 0 }}>
-            <span className="admin-brand-mark" aria-hidden="true">
-              ST
-            </span>
+            <img className="admin-brand-mark" src="/favicon.ico" alt="" width={32} height={32} aria-hidden="true" />
             <span>Portfolio CMS</span>
           </Link>
           <button
