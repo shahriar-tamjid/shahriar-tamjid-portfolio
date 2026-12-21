@@ -2,10 +2,7 @@ import { ApiRequestError, apiFetch } from "@/lib/api";
 import type {
   ApiErrorDTO,
   ContentStatus,
-  CvCertificationDTO,
-  CvEducationDTO,
-  CvExperienceDTO,
-  CvSkillDTO,
+  CvDTO,
   DashboardDTO,
   MeDTO,
   MediaDTO,
@@ -69,13 +66,6 @@ export interface AdminBlogPost extends PublicBlogPostDTO {
   status: ContentStatus;
   createdAt: number;
   updatedAt: number;
-}
-
-export interface CvDTO {
-  education: CvEducationDTO[];
-  experience: CvExperienceDTO[];
-  certifications: CvCertificationDTO[];
-  skills: CvSkillDTO[];
 }
 
 export interface CopyResponse {
@@ -191,21 +181,8 @@ export async function fetchDashboard(): Promise<DashboardDTO> {
   return adminFetch<DashboardDTO>("/dashboard");
 }
 
-export async function fetchCv(): Promise<CvDTO> {
-  return adminFetch<CvDTO>("/cv");
-}
-
 export async function fetchMedia(): Promise<MediaListDTO> {
   return adminFetch<MediaListDTO>("/media");
-}
-
-export async function uploadMedia(file: File, meta: { alt?: string; width?: number | null; height?: number | null } = {}): Promise<MediaUploadResponse> {
-  const form = new FormData();
-  form.append("file", file, file.name);
-  if (meta.alt) form.append("alt", meta.alt);
-  if (meta.width) form.append("width", String(meta.width));
-  if (meta.height) form.append("height", String(meta.height));
-  return adminFetch<MediaUploadResponse>("/media", { method: "POST", body: form });
 }
 
 export async function updateMediaAlt(id: string, alt: string): Promise<MediaDTO> {
@@ -274,4 +251,4 @@ export function fieldErrors(error: unknown): Record<string, string[]> {
 }
 
 export { ApiRequestError };
-export type { MediaDTO, MediaListDTO, NavItemDTO, SocialDTO, TechLogoDTO, DashboardDTO };
+export type { CvDTO, MediaDTO, MediaListDTO, NavItemDTO, SocialDTO, TechLogoDTO, DashboardDTO };

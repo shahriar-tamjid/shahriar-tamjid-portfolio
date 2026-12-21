@@ -33,7 +33,7 @@ async function serveAdminHtml(c: { req: { raw: Request; url: string }; env: AppE
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "strict-origin-when-cross-origin",
   });
-  return new Response(body, { status: asset.status === 200 ? 200 : 200, headers });
+  return new Response(body, { status: 200, headers });
 }
 
 // `/admin` and every `/admin/*` path serve the SPA HTML with admin headers.

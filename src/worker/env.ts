@@ -17,14 +17,14 @@ export interface Env {
 }
 
 /** Authenticated admin user attached to the request by the auth middleware. */
-export interface AdminUser {
+interface AdminUser {
   sessionId: string;
   githubId: string;
   githubLogin: string;
   avatarUrl: string | null;
 }
 
-export interface Variables {
+interface Variables {
   adminUser?: AdminUser;
 }
 

@@ -1,4 +1,4 @@
-import { desc, eq, sql } from "drizzle-orm";
+import { desc } from "drizzle-orm";
 import { createDb } from "../db/client";
 import * as t from "../db/schema";
 import type { AuditEntryDTO } from "@shared/schemas";
@@ -65,6 +65,3 @@ export async function countRows(d1: D1Database, table: string, where?: string): 
     .first<{ n: number }>();
   return row?.n ?? 0;
 }
-
-export const sqlCount = sql;
-export { eq as eqOp };

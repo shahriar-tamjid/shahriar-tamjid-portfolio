@@ -76,6 +76,3 @@ export function createApp() {
 
   return app;
 }
-
-/** RPC type for the typed Hono client (`hc<AppType>`). */
-export type AppType = ReturnType<typeof createApp>;

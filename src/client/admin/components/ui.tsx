@@ -259,11 +259,6 @@ export function ConfirmDialog({
 
 let dirtyFlag = false;
 
-/** True while a mounted admin form has unsaved edits. */
-export function isAdminFormDirty(): boolean {
-  return dirtyFlag;
-}
-
 /** Ask before leaving via an in-app link. Returns true when navigation may continue. */
 export function confirmLeaveIfDirty(): boolean {
   if (!dirtyFlag) return true;

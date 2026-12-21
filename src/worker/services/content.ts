@@ -3,7 +3,6 @@ import { createDb } from "../db/client";
 import * as t from "../db/schema";
 import type {
   BootstrapDTO,
-  BlogPostInput,
   CvCertificationDTO,
   CvDTO,
   CvEducationDTO,
@@ -228,9 +227,4 @@ export async function getBootstrap(d1: D1Database): Promise<BootstrapDTO> {
   };
 
   return { settings, socials, nav, copy, techLogos, projects, services, storeItems, blogPosts, cv };
-}
-
-/** Serialise a blog post row's JSON fields (used by admin routes). */
-export function parseBlogContent(post: { content: string }): BlogPostInput["content"] {
-  return parseStringArray(post.content);
 }

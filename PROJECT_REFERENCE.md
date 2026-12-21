@@ -24,9 +24,9 @@
 - Public site is behaviourally and visually identical to the original React portfolio (Playwright visual baselines unchanged; `globals.css` unchanged).
 - All public content is editable from `/admin` (settings, 63 page-copy strings, socials, nav, tech logos, projects, services, store, blog, CV, media).
 - Local: `npm run db:reset:local` → `npm run dev` (port 5173). Build/preview: `npm run build` → `npm run preview` (port 4173).
-- Tests passing locally: `tsc` (client + worker), ESLint, Vitest (5 files, 45 tests), Playwright (mobile/tablet/desktop visual + behaviour, admin E2E, accessibility; 58 runnable tests, 5 skipped by design).
-- Remote: D1 `portfolio-db` created (`d9db8a4d-9b9f-49fd-ad68-16f17f47a606`), migrations + seed applied, Worker deployed, `scripts/smoke.ts` green.
-- **Pending:** production GitHub OAuth App + secrets (`GITHUB_CLIENT_ID` var, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET`) and the real login test (Checkpoints C and D). Until then `/api/auth/github/login` returns 503 `not_configured`.
+- Tests passing locally: `tsc` (client + worker), ESLint, Vitest (5 files, 45 tests), Playwright (mobile/tablet/desktop visual + behaviour, admin E2E, accessibility; 50 passed, 5 skipped by design).
+- Remote: D1 `portfolio-db` created (`d9db8a4d-9b9f-49fd-ad68-16f17f47a606`), migrations + seed applied, Worker deployed, production GitHub OAuth App configured (`GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET`), `scripts/smoke.ts` green.
+- **Pending:** the live GitHub sign-in check at `/admin` (Human Checkpoint D).
 
 ---
 
@@ -88,7 +88,7 @@ src/
 │   └── copy-defaults.ts            # 63 page-copy defaults, PAGE_COPY_GROUPS, defaultCopy, fillTemplate, formatPostDate
 └── worker/
     ├── index.ts                    # Worker export (fetch handler)
-    ├── app.ts                      # createApp(): security headers, logging, routes, JSON 404/errors; exports AppType
+    ├── app.ts                      # createApp(): security headers, logging, routes, JSON 404/errors
     ├── env.ts                      # Env bindings, AdminUser, AppEnv
     ├── db/                         # schema.ts (Drizzle tables), client.ts
     ├── middleware/                 # auth.ts (requireAdmin, sessionCookieName), csrf.ts, rateLimit.ts, validate.ts
@@ -216,7 +216,7 @@ Styling rule: `globals.css` is unchanged; all admin CSS lives in `src/client/adm
 | --- | --- | --- | --- |
 | `DB` | D1 binding | local D1 (`.wrangler/state/v3/d1`) | `portfolio-db` (`d9db8a4d-9b9f-49fd-ad68-16f17f47a606`) |
 | `ASSETS` | Fetcher | dist/client via plugin | uploaded assets |
-| `GITHUB_CLIENT_ID` | var | dev OAuth app id | **to set** (production OAuth app) |
+| `GITHUB_CLIENT_ID` | var | dev OAuth app id | `Ov23lim5UQCWXf4okFrL` (production OAuth app) |
 | `GITHUB_CLIENT_SECRET` | secret | `.dev.vars` | `wrangler secret put GITHUB_CLIENT_SECRET` |
 | `ADMIN_GITHUB_ID` | var | `.dev.vars` | `65736523` |
 | `SESSION_SECRET` | secret | `.dev.vars` | `wrangler secret put SESSION_SECRET` |
@@ -234,7 +234,7 @@ npx tsx scripts/smoke.ts https://shahriar-tamjid-portfolio.shahriartamjid.worker
 ./scripts/backup.sh
 ```
 
-See `README.md` for full deployment, Checkpoint C/D steps, backup/restore, free-tier limits and troubleshooting.
+See `README.md` for full deployment, backup/restore, free-tier limits and troubleshooting.
 
 ---
 

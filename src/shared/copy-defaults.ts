@@ -96,8 +96,6 @@ export const PAGE_COPY_DEFAULTS = {
 
 export type PageCopyKey = keyof typeof PAGE_COPY_DEFAULTS;
 
-export const PAGE_COPY_KEYS = Object.keys(PAGE_COPY_DEFAULTS) as PageCopyKey[];
-
 /** Groups used to display page copy in the admin UI. */
 export const PAGE_COPY_GROUPS: Array<{ label: string; keys: PageCopyKey[] }> = [
   { label: "Shared", keys: ["common.readMore", "nav.contact", "footer.socialsAria"] },
