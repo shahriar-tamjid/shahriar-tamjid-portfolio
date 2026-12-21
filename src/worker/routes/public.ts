@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import type { AppEnv } from "../env";
 import { getBootstrap } from "../services/content";
-import { bootstrapCacheKey, safeWaitUntil, sha256Hex } from "../services/cache";
+import { bootstrapCacheKey, sha256Hex } from "../services/cache";
 
 export const publicRoutes = new Hono<AppEnv>();
 
@@ -36,7 +36,9 @@ publicRoutes.get("/bootstrap", async (c) => {
         ETag: etag,
       },
     });
-    safeWaitUntil(c, cache.put(key, toCache));
+    // Await the cache write so a content edit that purges the cache afterwards
+    // cannot be overwritten by an older in-flight response.
+    await cache.put(key, toCache);
   }
 
   const ifNoneMatch = c.req.header("if-none-match");

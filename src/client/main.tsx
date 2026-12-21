@@ -19,7 +19,10 @@ if (!rootElement) {
 }
 
 // Kick off the content request before React mounts so the first paint is fast.
-void prefetchBootstrap();
+// The admin CMS does not use public content, so skip the request there.
+if (!window.location.pathname.startsWith("/admin")) {
+  void prefetchBootstrap();
+}
 
 createRoot(rootElement).render(
   <StrictMode>

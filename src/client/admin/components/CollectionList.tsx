@@ -222,7 +222,7 @@ export function CollectionListPage<T extends CollectionRow>({
                 {handle}
                 <div style={{ flex: "1 1 12rem", minWidth: 0 }}>
                   <div style={{ fontWeight: 500, overflowWrap: "anywhere" }}>{item.title}</div>
-                  <div style={{ fontSize: "0.75rem", color: "rgb(250 250 250 / 0.45)", overflowWrap: "anywhere" }}>
+                  <div style={{ fontSize: "0.75rem", color: "rgb(250 250 250 / 0.68)", overflowWrap: "anywhere" }}>
                     {meta(item)}
                   </div>
                 </div>

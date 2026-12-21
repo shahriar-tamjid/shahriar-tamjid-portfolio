@@ -61,7 +61,12 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   return body as T;
 }
 
-/** Fetch the single public bootstrap payload. */
+/**
+ * Fetch the single public bootstrap payload.
+ * `no-cache` makes the browser revalidate with the ETag on every load, so the
+ * `stale-while-revalidate` window (meant for shared caches) cannot show old
+ * content after an admin edit. Unchanged data still costs one cheap 304.
+ */
 export function fetchBootstrap(): Promise<BootstrapDTO> {
-  return apiFetch<BootstrapDTO>("/api/public/bootstrap");
+  return apiFetch<BootstrapDTO>("/api/public/bootstrap", { cache: "no-cache" });
 }

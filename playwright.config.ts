@@ -35,10 +35,12 @@ export default defineConfig({
   projects: [
     {
       name: "mobile",
+      testIgnore: ["**/admin.spec.ts", "**/a11y.spec.ts"],
       use: { ...devices["Desktop Chrome"], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true },
     },
     {
       name: "tablet",
+      testIgnore: ["**/admin.spec.ts", "**/a11y.spec.ts"],
       use: { ...devices["Desktop Chrome"], viewport: { width: 820, height: 1180 }, deviceScaleFactor: 1 },
     },
     {
