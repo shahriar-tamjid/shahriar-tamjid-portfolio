@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { prepareForScreenshot, settlePage } from "./helpers";
+import { freezeDate, gotoApp, settlePage } from "./helpers";
 
 /**
  * Behaviour checks for the public site.
@@ -8,8 +8,8 @@ import { prepareForScreenshot, settlePage } from "./helpers";
 test.describe("public behaviour", () => {
   test("navbar active pill follows the current route on desktop", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === "mobile", "desktop pill only");
-    await prepareForScreenshot(page);
-    await page.goto("/projects", { waitUntil: "networkidle" });
+    await freezeDate(page);
+    await gotoApp(page, "/projects");
 
     const active = page.locator("a.nav-link.active-desktop");
     await expect(active).toHaveText("Projects");
@@ -28,8 +28,8 @@ test.describe("public behaviour", () => {
 
   test("mobile menu opens and closes", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "mobile", "mobile only");
-    await prepareForScreenshot(page);
-    await page.goto("/", { waitUntil: "networkidle" });
+    await freezeDate(page);
+    await gotoApp(page, "/");
 
     const toggle = page.getByRole("button", { name: "Toggle menu" });
     const nav = page.locator("#primary-nav");
@@ -46,8 +46,8 @@ test.describe("public behaviour", () => {
   });
 
   test("route change resets scroll and Lenis is active", async ({ page }, testInfo) => {
-    await prepareForScreenshot(page);
-    await page.goto("/", { waitUntil: "networkidle" });
+    await freezeDate(page);
+    await gotoApp(page, "/");
     await settlePage(page);
 
     // Lenis adds the "lenis" class on <html> when it is running.
@@ -64,8 +64,8 @@ test.describe("public behaviour", () => {
   });
 
   test("reveal animations run and finish visible", async ({ page }) => {
-    await prepareForScreenshot(page);
-    await page.goto("/", { waitUntil: "networkidle" });
+    await freezeDate(page);
+    await gotoApp(page, "/");
 
     // At the top, later sections start hidden (opacity 0 via inline style).
     const lastSection = page.locator("section[aria-labelledby='blog-heading'] h2");
@@ -83,8 +83,8 @@ test.describe("public behaviour", () => {
 
   test("project card lifts on hover", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop", "hover check on desktop only");
-    await prepareForScreenshot(page);
-    await page.goto("/projects", { waitUntil: "networkidle" });
+    await freezeDate(page);
+    await gotoApp(page, "/projects");
     await settlePage(page);
 
     const card = page.locator("article.card-surface").first();
@@ -100,8 +100,8 @@ test.describe("public behaviour", () => {
   });
 
   test("store affiliate links keep sponsored rel", async ({ page }) => {
-    await prepareForScreenshot(page);
-    await page.goto("/store", { waitUntil: "networkidle" });
+    await freezeDate(page);
+    await gotoApp(page, "/store");
     const links = page.locator("main a.btn-primary");
     const count = await links.count();
     expect(count).toBeGreaterThan(0);

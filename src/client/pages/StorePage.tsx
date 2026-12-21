@@ -1,5 +1,5 @@
-import Reveal from "../components/Reveal";
-import { storeItems } from "../data/site";
+import Reveal from "@/components/Reveal";
+import { useBootstrapData, useCopy } from "@/hooks/useBootstrap";
 
 /**
  * StorePage
@@ -8,14 +8,17 @@ import { storeItems } from "../data/site";
  * Each item includes a "Get It Now!" affiliate CTA button.
  */
 export default function StorePage() {
+  const { storeItems } = useBootstrapData();
+  const copy = useCopy();
+
   return (
     <section className="section pt-32 lg:pt-40 pb-20 lg:pb-32">
       <div className="container">
         <Reveal>
-          <p className="mb-3 text-sm font-medium tracking-[0.18em] text-teal-300 uppercase">Shop</p>
-          <h1 className="headline-1">Store</h1>
+          <p className="mb-3 text-sm font-medium tracking-[0.18em] text-teal-300 uppercase">{copy("store.eyebrow")}</p>
+          <h1 className="headline-1">{copy("store.heading")}</h1>
           <p className="mt-4 max-w-2xl text-zinc-400">
-            Placeholder store items. Replace with your real products and affiliate links.
+            {copy("store.intro")}
           </p>
         </Reveal>
 
@@ -55,7 +58,7 @@ export default function StorePage() {
                       rel="noopener noreferrer sponsored"
                       className="btn btn-primary inline-flex"
                     >
-                      Get It Now!
+                      {copy("store.ctaLabel")}
                       <span className="material-symbols-rounded" aria-hidden="true">arrow_outward</span>
                     </a>
                   </div>

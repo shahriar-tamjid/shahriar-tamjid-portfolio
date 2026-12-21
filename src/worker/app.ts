@@ -1,6 +1,12 @@
 import { Hono } from "hono";
 import { secureHeaders } from "hono/secure-headers";
 import type { AppEnv } from "./env";
+import { publicRoutes } from "./routes/public";
+import { authRoutes } from "./routes/auth";
+import { adminHtmlRoutes } from "./routes/adminHtml";
+import { adminRoutes } from "./routes/admin";
+import { mediaRoutes } from "./routes/media";
+import { csrfProtection } from "./middleware/csrf";
 
 /** Consistent JSON error shape used by every API route. */
 export type ApiError = {
@@ -42,6 +48,22 @@ export function createApp() {
   app.get("/api/health", (c) =>
     c.json({ ok: true, service: "shahriar-tamjid-portfolio", time: new Date().toISOString() })
   );
+
+  // Read-only public content.
+  app.route("/api/public", publicRoutes);
+
+  // Auth endpoints (CSRF-protected for non-GET).
+  app.use("/api/auth/*", csrfProtection);
+  app.route("/api/auth", authRoutes);
+
+  // Authenticated admin API (session required; CSRF-protected mutations).
+  app.route("/api/admin", adminRoutes);
+
+  // Image bytes stored in D1.
+  app.route("/media", mediaRoutes);
+
+  // Admin HTML shell with CSP and noindex headers (static asset otherwise).
+  app.route("/admin", adminHtmlRoutes);
 
   // Unknown API/media paths always return JSON 404 (never the SPA HTML).
   app.notFound((c) => {

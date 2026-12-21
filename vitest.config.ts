@@ -1,5 +1,6 @@
 import { defineConfig } from "vitest/config";
 import { cloudflareTest, readD1Migrations } from "@cloudflare/vitest-plugin";
+import { fileURLToPath, URL } from "node:url";
 
 /**
  * Vitest configuration: API and service tests run inside the real Workers
@@ -7,6 +8,12 @@ import { cloudflareTest, readD1Migrations } from "@cloudflare/vitest-plugin";
  * Migrations are applied per test file in test/setup.ts.
  */
 export default defineConfig({
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src/client", import.meta.url)),
+      "@shared": fileURLToPath(new URL("./src/shared", import.meta.url)),
+    },
+  },
   plugins: [
     cloudflareTest(async () => {
       const migrations = await readD1Migrations("./migrations");

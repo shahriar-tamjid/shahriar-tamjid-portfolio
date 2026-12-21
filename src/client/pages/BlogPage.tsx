@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import Reveal from "../components/Reveal";
-import { blogPosts } from "../data/site";
+import Reveal from "@/components/Reveal";
+import { useBootstrapData, useCopy } from "@/hooks/useBootstrap";
+import { formatPostDate } from "@shared/copy-defaults";
 
 /**
  * BlogPage
@@ -8,14 +9,17 @@ import { blogPosts } from "../data/site";
  * Blog listing page. Each post links to a dedicated detail page.
  */
 export default function BlogPage() {
+  const { blogPosts } = useBootstrapData();
+  const copy = useCopy();
+
   return (
     <section className="section pt-32 lg:pt-40 pb-20 lg:pb-32">
       <div className="container">
         <Reveal>
-          <p className="mb-3 text-sm font-medium tracking-[0.18em] text-teal-300 uppercase">Writing</p>
-          <h1 className="headline-1">Blog</h1>
+          <p className="mb-3 text-sm font-medium tracking-[0.18em] text-teal-300 uppercase">{copy("blog.eyebrow")}</p>
+          <h1 className="headline-1">{copy("blog.heading")}</h1>
           <p className="mt-4 max-w-2xl text-zinc-400">
-            Thoughts, notes, and write-ups. (Placeholder posts for now.)
+            {copy("blog.intro")}
           </p>
         </Reveal>
 
@@ -33,7 +37,7 @@ export default function BlogPage() {
                 </figure>
                 <div className="p-5">
                   <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400">
-                    <span>{post.date}</span>
+                    <span>{formatPostDate(post.publishedOn)}</span>
                     {post.tag && (
                       <span className="rounded-md bg-zinc-50/5 px-2 py-0.5 ring-1 ring-inset ring-zinc-50/10">
                         #{post.tag}
@@ -51,7 +55,7 @@ export default function BlogPage() {
                   {/* Read more action */}
                   <div className="mt-5">
                     <Link to={`/blog/${post.slug}`} className="btn btn-outline inline-flex">
-                      Read More
+                      {copy("common.readMore")}
                       <span className="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
                     </Link>
                   </div>
