@@ -19,13 +19,13 @@
       "database_name": "portfolio-db",
       // Placeholder for local development. Replace with the real ID after
       // `wrangler d1 create portfolio-db` (Phase 10).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "d9db8a4d-9b9f-49fd-ad68-16f17f47a606",
       "migrations_dir": "migrations"
     }
   ],
   "vars": {
     "GITHUB_CLIENT_ID": "",
-    "ADMIN_GITHUB_ID": "",
-    "PUBLIC_ORIGIN": "http://localhost:5173"
+    "ADMIN_GITHUB_ID": "65736523",
+    "PUBLIC_ORIGIN": "https://shahriar-tamjid-portfolio.shahriartamjid.workers.dev"
   }
 }
