@@ -56,7 +56,6 @@ Both systems use the same commands. On Windows, run them in Git Bash (the `db:re
 ```bash
 git clone https://github.com/shahriar-tamjid/shahriar-tamjid-portfolio.git
 cd shahriar-tamjid-portfolio
-git checkout feat/cms
 npm ci
 npx playwright install chromium
 cp .dev.vars.example .dev.vars   # fill in the values (see the table below)

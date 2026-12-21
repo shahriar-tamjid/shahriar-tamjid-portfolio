@@ -15,7 +15,7 @@
   - Email: `shahriartamjid@gmail.com`, status `Available for work`
   - Socials: GitHub, LinkedIn, X (Twitter), Instagram
 - **Live URL:** `https://shahriar-tamjid-portfolio.shahriartamjid.workers.dev`
-- **Branch:** `feat/cms`
+- **Branch:** `main` (the CMS is merged into the default branch)
 
 ---
 
@@ -247,4 +247,4 @@ See `README.md` for full deployment, backup/restore, free-tier limits and troubl
 - The public home shows `availabilityStatus`, `firstName`, `role`, `bio` from settings; `tagline` is stored and editable but not rendered on the public site (same as the original site).
 - Base64 media means the 1.5 MB cap is 1,500,000 bytes (D1 value limit 2,000,000); see ADR 0004 for the R2 migration path.
 - Bootstrap responses use `stale-while-revalidate` for shared caches; the browser client fetches with `cache: "no-cache"` so it always revalidates with the ETag.
-- Tags (`v*`) and pushes are manual; work is on `feat/cms`.
+- Tags (`v*`) and pushes are manual; work is on `main`, or on short-lived branches merged by pull request.
