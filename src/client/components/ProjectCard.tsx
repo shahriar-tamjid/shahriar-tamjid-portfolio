@@ -1,11 +1,12 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { motion } from "motion/react";
+import { useCopy } from "@/hooks/useBootstrap";
 
 type ProjectCardProps = {
   title: string;
   description: string;
   image: string;
-  badge?: string;
+  badge?: string | null;
   /** Link to the project's detail page. */
   to: string;
 };
@@ -19,6 +20,8 @@ type ProjectCardProps = {
  * The "Read More" button takes the user to a dedicated project page.
  */
 export default function ProjectCard({ title, description, image, badge, to }: ProjectCardProps) {
+  const copy = useCopy();
+
   return (
     <motion.article
       className="card-surface group overflow-hidden transition-transform duration-300 hover:-translate-y-1"
@@ -53,7 +56,7 @@ export default function ProjectCard({ title, description, image, badge, to }: Pr
         {/* Button to open the full project page */}
         <div className="mt-5">
           <Link to={to} className="btn btn-outline inline-flex">
-            Read More
+            {copy("common.readMore")}
             <span className="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
           </Link>
         </div>

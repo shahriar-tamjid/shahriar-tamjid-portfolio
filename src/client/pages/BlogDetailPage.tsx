@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
-import Reveal from "../components/Reveal";
-import { blogPosts } from "../data/site";
+import Reveal from "@/components/Reveal";
+import { useBootstrapData, useCopy } from "@/hooks/useBootstrap";
+import { formatPostDate } from "@shared/copy-defaults";
 
 /**
  * BlogDetailPage
@@ -10,6 +11,8 @@ import { blogPosts } from "../data/site";
  */
 export default function BlogDetailPage() {
   const { slug } = useParams<{ slug: string }>();
+  const { blogPosts } = useBootstrapData();
+  const copy = useCopy();
   const post = blogPosts.find((p) => p.slug === slug);
 
   // Simple not-found state for unknown slugs.
@@ -18,10 +21,10 @@ export default function BlogDetailPage() {
       <section className="section pt-32 lg:pt-40 pb-20">
         <div className="container">
           <Reveal>
-            <p className="text-sm font-medium tracking-[0.18em] text-teal-300 uppercase">Blog</p>
-            <h1 className="headline-1 mt-3">Post not found</h1>
-            <p className="mt-4 text-zinc-400">The blog post you&apos;re looking for doesn&apos;t exist.</p>
-            <Link to="/blog" className="btn btn-outline mt-8 inline-flex">Back to blog</Link>
+            <p className="text-sm font-medium tracking-[0.18em] text-teal-300 uppercase">{copy("blogDetail.notFound.eyebrow")}</p>
+            <h1 className="headline-1 mt-3">{copy("blogDetail.notFound.heading")}</h1>
+            <p className="mt-4 text-zinc-400">{copy("blogDetail.notFound.message")}</p>
+            <Link to="/blog" className="btn btn-outline mt-8 inline-flex">{copy("blogDetail.notFound.button")}</Link>
           </Reveal>
         </div>
       </section>
@@ -35,16 +38,16 @@ export default function BlogDetailPage() {
         <Reveal>
           <Link to="/blog" className="inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-teal-300">
             <span className="material-symbols-rounded text-[18px]" aria-hidden="true">arrow_back</span>
-            Back to blog
+            {copy("blogDetail.backLink")}
           </Link>
         </Reveal>
 
         {/* Header */}
         <Reveal delay={0.05}>
-          <p className="mt-6 text-sm font-medium tracking-[0.18em] text-teal-300 uppercase">Blog</p>
+          <p className="mt-6 text-sm font-medium tracking-[0.18em] text-teal-300 uppercase">{copy("blogDetail.eyebrow")}</p>
           <h1 className="headline-1 mt-3">{post.title}</h1>
           <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-zinc-400">
-            <span>{post.date}</span>
+            <span>{formatPostDate(post.publishedOn)}</span>
             {post.tag && (
               <span className="rounded-md bg-zinc-50/5 px-2 py-0.5 ring-1 ring-inset ring-zinc-50/10">
                 #{post.tag}
@@ -83,7 +86,7 @@ export default function BlogDetailPage() {
         <Reveal delay={0.2} className="mt-8">
           <Link to="/blog" className="btn btn-outline inline-flex">
             <span className="material-symbols-rounded" aria-hidden="true">arrow_back</span>
-            All posts
+            {copy("blogDetail.allPosts")}
           </Link>
         </Reveal>
       </div>

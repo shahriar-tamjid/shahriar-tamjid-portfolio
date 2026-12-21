@@ -1,17 +1,8 @@
-﻿import { Link } from "react-router-dom";
-import Reveal from "../components/Reveal";
-import ProjectCard from "../components/ProjectCard";
-import { site, projects, blogPosts } from "../data/site";
-
-// Tech logos shown under the hero buttons, in the exact order they should appear.
-// Files live in the public/ folder, so they are referenced from the site root.
-const techLogos = [
-  { name: "AWS", src: "/aws-svgrepo-com.svg" },
-  { name: "Python", src: "/python-svgrepo-com.svg" },
-  { name: "PostgreSQL", src: "/postgresql-svgrepo-com.svg" },
-  { name: "Laravel", src: "/laravel-svgrepo-com.svg" },
-  { name: "React", src: "/react-svgrepo-com.svg" },
-];
+import { Link } from "react-router-dom";
+import Reveal from "@/components/Reveal";
+import ProjectCard from "@/components/ProjectCard";
+import { useBootstrapData, useCopy } from "@/hooks/useBootstrap";
+import { formatPostDate as formatDate } from "@shared/copy-defaults";
 
 /**
  * HomePage
@@ -20,6 +11,9 @@ const techLogos = [
  * Structure mirrors the original portfolio while using the new design system.
  */
 export default function HomePage() {
+  const { settings, projects, blogPosts, techLogos } = useBootstrapData();
+  const copy = useCopy();
+
   return (
     <>
       {/* ==================== HERO ==================== */}
@@ -30,36 +24,36 @@ export default function HomePage() {
             <Reveal>
               <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-zinc-50/5 px-3 py-1.5 text-sm text-zinc-300 ring-1 ring-inset ring-zinc-50/10">
                 <span className="h-2 w-2 rounded-full bg-teal-400" />
-                {site.location}
+                {settings.availabilityStatus}
               </p>
             </Reveal>
 
             <Reveal delay={0.05}>
               <h1 className="headline-1">
-                Hi, I&apos;m {site.firstName}.
+                {copy("home.hero.greeting")} {settings.firstName}.
                 <br />
-                <span className="text-zinc-200">{site.role}.</span>
+                <span className="text-zinc-200">{settings.role}.</span>
               </h1>
             </Reveal>
 
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 md:text-lg">
-                {site.bio}
+                {settings.bio}
               </p>
             </Reveal>
 
             <Reveal delay={0.15}>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a href={`mailto:${site.email}`} className="btn btn-primary">
-                  Let&apos;s Connect
+                <a href={`mailto:${settings.email}`} className="btn btn-primary">
+                  {copy("home.hero.connectLabel")}
                   <span className="material-symbols-rounded" aria-hidden="true">arrow_outward</span>
                 </a>
-                <a href="https://shahriar-tamjid.github.io/" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-                  Research Works
+                <a href={copy("home.hero.researchUrl")} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                  {copy("home.hero.researchLabel")}
                   <span className="material-symbols-rounded" aria-hidden="true">arrow_outward</span>
                 </a>
-                <Link to="/projects" className="btn btn-outline">
-                  View Projects
+                <Link to={copy("home.hero.projectsUrl")} className="btn btn-outline">
+                  {copy("home.hero.projectsLabel")}
                 </Link>
               </div>
             </Reveal>
@@ -68,12 +62,12 @@ export default function HomePage() {
             <Reveal delay={0.2}>
               <ul
                 className="mt-10 flex flex-nowrap items-center justify-between gap-4 border-t border-zinc-50/10 pt-6"
-                aria-label="Technologies I work with"
+                aria-label={copy("home.hero.techAria")}
               >
                 {techLogos.map((logo) => (
-                  <li key={logo.name} className="flex items-center">
+                  <li key={logo.id} className="flex items-center">
                     <img
-                      src={logo.src}
+                      src={logo.imageUrl}
                       alt={logo.name}
                       loading="lazy"
                       className="h-8 w-auto object-contain sm:h-10"
@@ -90,8 +84,8 @@ export default function HomePage() {
               <div className="absolute -inset-1 rounded-[28px] bg-gradient-to-b from-teal-400/20 to-transparent blur-2xl" aria-hidden="true" />
               <figure className="img-box relative aspect-[4/5] rounded-[28px] ring-1 ring-inset ring-zinc-50/10">
                 <img
-                  src="/portfolio-pic.jpg"
-                  alt={`Portrait of ${site.name}`}
+                  src={settings.heroImage}
+                  alt={`Portrait of ${settings.name}`}
                   className="img-cover"
                   width={800}
                   height={1000}
@@ -107,13 +101,13 @@ export default function HomePage() {
       <section className="section" aria-labelledby="projects-heading">
         <div className="container">
           <Reveal>
-            <p className="mb-3 text-sm font-medium tracking-[0.18em] text-teal-300 uppercase">Work</p>
+            <p className="mb-3 text-sm font-medium tracking-[0.18em] text-teal-300 uppercase">{copy("home.work.eyebrow")}</p>
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 id="projects-heading" className="headline-2">Featured projects</h2>
-              <Link to="/projects" className="btn btn-outline">See all</Link>
+              <h2 id="projects-heading" className="headline-2">{copy("home.projects.heading")}</h2>
+              <Link to="/projects" className="btn btn-outline">{copy("home.projects.seeAll")}</Link>
             </div>
             <p className="mt-4 max-w-2xl text-zinc-400">
-              A selection of projects showcasing my focus on solid engineering and practical solutions.
+              {copy("home.projects.intro")}
             </p>
           </Reveal>
 
@@ -137,10 +131,10 @@ export default function HomePage() {
       <section className="section pb-20 lg:pb-32" aria-labelledby="blog-heading">
         <div className="container">
           <Reveal>
-            <p className="mb-3 text-sm font-medium tracking-[0.18em] text-teal-300 uppercase">Writing</p>
+            <p className="mb-3 text-sm font-medium tracking-[0.18em] text-teal-300 uppercase">{copy("home.writing.eyebrow")}</p>
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 id="blog-heading" className="headline-2">Latest from the blog</h2>
-              <Link to="/blog" className="btn btn-outline">All posts</Link>
+              <h2 id="blog-heading" className="headline-2">{copy("home.blog.heading")}</h2>
+              <Link to="/blog" className="btn btn-outline">{copy("home.blog.allPosts")}</Link>
             </div>
           </Reveal>
 
@@ -158,7 +152,7 @@ export default function HomePage() {
                   </figure>
                   <div className="p-5">
                     <div className="flex items-center gap-3 text-xs text-zinc-400">
-                      <span>{post.date}</span>
+                      <span>{formatDate(post.publishedOn)}</span>
                       {post.badge && (
                         <span className="rounded-md bg-zinc-50/5 px-2 py-0.5 ring-1 ring-inset ring-zinc-50/10">
                           {post.badge}
@@ -169,7 +163,7 @@ export default function HomePage() {
                     <p className="mt-2 text-sm leading-relaxed text-zinc-400">{post.description}</p>
                     <div className="mt-5">
                       <Link to={`/blog/${post.slug}`} className="btn btn-outline inline-flex">
-                        Read More
+                        {copy("common.readMore")}
                         <span className="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
                       </Link>
                     </div>

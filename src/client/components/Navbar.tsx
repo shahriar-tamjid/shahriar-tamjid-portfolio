@@ -1,6 +1,6 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { navItems, site } from "../data/site";
+import { useBootstrapData, useCopy } from "@/hooks/useBootstrap";
 
 /**
  * Navbar.tsx
@@ -21,6 +21,8 @@ export default function Navbar() {
   const activeBoxRef = useRef<HTMLSpanElement | null>(null);
 
   const location = useLocation();
+  const { settings, nav: navItems } = useBootstrapData();
+  const copy = useCopy();
 
   // Close mobile menu when user goes to a different page.
   // Adjusting state during render (instead of in an effect) keeps the same
@@ -59,10 +61,10 @@ export default function Navbar() {
         {/* Brand / logo */}
         <Link to="/" className="flex items-center gap-3">
           <div className="grid h-10 w-10 place-items-center rounded-xl bg-teal-400 text-sm font-bold text-zinc-950">
-            <img src="/profile-navbar.jpg" alt="Profile" className="img-cover rounded-[28px]" />
+            <img src={settings.navbarImage} alt="Profile" className="img-cover rounded-[28px]" />
           </div>
           <span className="hidden text-sm font-medium tracking-wide text-zinc-200 sm:block">
-            {site.name}
+            {settings.name}
           </span>
         </Link>
 
@@ -114,8 +116,8 @@ export default function Navbar() {
         </div>
 
         {/* Contact button (desktop) */}
-        <a href={`mailto:${site.email}`} className="btn btn-primary hidden md:inline-flex">
-          Contact
+        <a href={`mailto:${settings.email}`} className="btn btn-primary hidden md:inline-flex">
+          {copy("nav.contact")}
         </a>
       </div>
     </header>
