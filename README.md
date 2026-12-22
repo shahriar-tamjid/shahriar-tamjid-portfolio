@@ -121,9 +121,9 @@ Set that cookie for `http://127.0.0.1:4173` (preview) or `http://localhost:5173`
 
 - `test/setup.ts` applies migrations and the seed to the test D1 once per worker.
 - `test/*.test.ts` call the Hono app directly (`app().request(..., testEnv())`): bootstrap shape and cache headers, auth flow with a stubbed GitHub `fetch`, admin CRUD / validation / reorder / audit / cache purge, media upload (spoofed type, oversize, dedupe, quota, delete-in-use refusal, SVG CSP, 304).
-- `e2e/visual.spec.ts` compares full-page screenshots against `e2e/baselines/{mobile,tablet,desktop}` (tolerance `maxDiffPixelRatio: 0.002`).
+- `e2e/visual.spec.ts` compares full-page screenshots against `e2e/baselines/<platform>/{mobile,tablet,desktop}` (tolerance `maxDiffPixelRatio: 0.002`). Font rasterisation differs between operating systems, so baselines are kept per platform: `win32` (local Windows) and `linux` (CI on Ubuntu). Regenerate the ones for your platform with `npx playwright test visual --update-snapshots`.
 - `e2e/behaviour.spec.ts` checks navbar, mobile menu, Lenis scroll reset, reveal animations, hover and sponsored links.
-- `e2e/admin.spec.ts` signs in with `scripts/create-test-session.ts` and walks through: edit settings → public home; draft project hidden → publish → live detail page; keyboard reorder → public order; upload → select in blog post → public page → in-use delete refused → delete after unlink; page copy edit → public heading; logout → admin locked; non-admin account → 403. Each test restores what it changed.
+- `e2e/admin.spec.ts` signs in with `scripts/create-test-session.ts` (it picks the cookie name and admin GitHub ID from `.dev.vars` or `wrangler.jsonc`, the same way the Worker does) and walks through: edit settings → public home; draft project hidden → publish → live detail page; keyboard reorder → public order; upload → select in blog post → public page → in-use delete refused → delete after unlink; page copy edit → public heading; logout → admin locked; non-admin account → 403. Each test restores what it changed.
 - `e2e/a11y.spec.ts` runs axe-core on the admin login page, dashboard, projects list and mobile menu (fails on serious/critical).
 
 The admin and accessibility specs run only in the desktop project (`playwright.config.ts` `testIgnore`).

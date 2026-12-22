@@ -204,8 +204,8 @@ Styling rule: `globals.css` is unchanged; all admin CSS lives in `src/client/adm
 ## 11) Tests
 
 - **Vitest** (`vitest.config.ts`, Workers plugin, `test/setup.ts` applies migrations + seed once): `seed.test.ts`, `public.test.ts`, `auth.test.ts` (fetch stub for GitHub), `admin.test.ts` (CRUD, validation, reorder, status, duplicate, audit, purge, CV), `media.test.ts` (upload, spoof, oversize, dedupe, quota, delete-in-use, SVG CSP, 304, list never selects blobs).
-- **Playwright** (`playwright.config.ts`, preview server on 4173, projects mobile 390×844 / tablet 820×1180 / desktop 1440×900, `workers: 1`): `visual.spec.ts` (9 routes per viewport, `maxDiffPixelRatio 0.002`), `behaviour.spec.ts`, `admin.spec.ts` (desktop only, restore after each test), `a11y.spec.ts` (desktop only, axe serious/critical = fail).
-- **Test session helper:** `scripts/create-test-session.ts` inserts a session into local D1 only and prints the cookie; no bypass exists in Worker code.
+- **Playwright** (`playwright.config.ts`, preview server on 4173, projects mobile 390×844 / tablet 820×1180 / desktop 1440×900, `workers: 1`): `visual.spec.ts` (9 routes per viewport, `maxDiffPixelRatio 0.002`, baselines under `e2e/baselines/<platform>/` — `win32` and `linux`), `behaviour.spec.ts`, `admin.spec.ts` (desktop only, restore after each test), `a11y.spec.ts` (desktop only, axe serious/critical = fail).
+- **Test session helper:** `scripts/create-test-session.ts` inserts a session into local D1 only and prints the cookie; it resolves `ADMIN_GITHUB_ID`, `PUBLIC_ORIGIN` and so the cookie name (`admin_session` or `__Host-admin_session`) from `.dev.vars` or `wrangler.jsonc`, matching the Worker. No bypass exists in Worker code.
 - **CI:** `.github/workflows/ci.yml` — `npm ci`, `db:reset:local`, lint, typecheck, vitest, build, Playwright Chromium, full Playwright suite on PRs/pushes.
 
 ---

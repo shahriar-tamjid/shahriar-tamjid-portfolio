@@ -21,6 +21,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Configure local test environment
+        run: |
+          printf 'ADMIN_GITHUB_ID=65736523\nPUBLIC_ORIGIN=http://127.0.0.1:4173\n' > .dev.vars
+
       - name: Prepare local D1 database (migrate + seed)
         run: npm run db:reset:local
 

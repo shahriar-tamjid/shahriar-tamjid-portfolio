@@ -1,0 +1,38 @@
+name: Update visual baselines (Linux)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare local D1 database (migrate + seed)
+        run: npm run db:reset:local
+
+      - name: Build
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Generate Linux visual baselines
+        run: npx playwright test visual --update-snapshots
+
+      - name: Upload Linux baselines
+        uses: actions/upload-artifact@v4
+        with:
+          name: baselines-linux
+          path: e2e/baselines/linux/
+          retention-days: 7

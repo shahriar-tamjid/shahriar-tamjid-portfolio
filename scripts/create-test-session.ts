@@ -3,9 +3,14 @@
  * and print the cookie. Used by the Playwright admin E2E suite so tests can
  * sign in without GitHub OAuth. The Worker has no bypass route or flag.
  *
+ * The cookie name and the allowed GitHub ID are resolved with the same
+ * precedence the Worker uses: `.dev.vars` overrides `wrangler.jsonc` vars.
+ * This keeps the suite working both locally (with a `.dev.vars` file) and in
+ * CI (without one, where the production `__Host-` cookie name applies).
+ *
  * Usage:
  *   npx tsx scripts/create-test-session.ts            # prints: admin_session=<token>
- *   npx tsx scripts/create-test-session.ts --json     # prints JSON { token, cookie, githubId }
+ *   npx tsx scripts/create-test-session.ts --json     # prints JSON { token, cookie, cookieName, githubId }
  *   npx tsx scripts/create-test-session.ts --github-id 999
  */
 import { execFileSync } from "node:child_process";
@@ -31,6 +36,26 @@ function readDevVar(name: string): string | undefined {
   return undefined;
 }
 
+/** Read a non-secret var from wrangler.jsonc (JSONC: strips comments safely). */
+function readWranglerVar(name: string): string | undefined {
+  const file = path.join(process.cwd(), "wrangler.jsonc");
+  if (!existsSync(file)) return undefined;
+  const raw = readFileSync(file, "utf8");
+  const withoutComments = raw.replace(/("(?:[^"\\]|\\.)*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (match, string: string) =>
+    string ? string : ""
+  );
+  try {
+    const config = JSON.parse(withoutComments) as { vars?: Record<string, string> };
+    return config.vars?.[name];
+  } catch {
+    return undefined;
+  }
+}
+
+function readVar(name: string): string | undefined {
+  return process.env[name] ?? readDevVar(name) ?? readWranglerVar(name);
+}
+
 function argValue(name: string): string | undefined {
   const index = process.argv.indexOf(name);
   if (index >= 0) return process.argv[index + 1];
@@ -38,7 +63,14 @@ function argValue(name: string): string | undefined {
   return prefixed ? prefixed.slice(name.length + 1) : undefined;
 }
 
-const githubId = argValue("--github-id") ?? process.env.ADMIN_GITHUB_ID ?? readDevVar("ADMIN_GITHUB_ID") ?? "1";
+/** Same rule as the Worker: local origins use `admin_session`, others `__Host-`. */
+function sessionCookieName(publicOrigin: string): string {
+  const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1)/.test(publicOrigin);
+  return isLocal ? "admin_session" : "__Host-admin_session";
+}
+
+const githubId = argValue("--github-id") ?? readVar("ADMIN_GITHUB_ID") ?? "1";
+const cookieName = sessionCookieName(readVar("PUBLIC_ORIGIN") ?? "");
 const token = randomBytes(32).toString("base64url");
 const tokenHash = createHash("sha256").update(token).digest("hex");
 const now = Date.now();
@@ -53,9 +85,9 @@ execFileSync(process.execPath, [wranglerCli, "d1", "execute", "portfolio-db", "-
   stdio: ["ignore", "pipe", "pipe"],
 });
 
-const cookie = `admin_session=${token}`;
+const cookie = `${cookieName}=${token}`;
 if (process.argv.includes("--json")) {
-  console.log(JSON.stringify({ token, cookie, githubId }));
+  console.log(JSON.stringify({ token, cookie, cookieName, githubId }));
 } else {
   console.log(cookie);
 }

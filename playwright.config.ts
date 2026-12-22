@@ -5,7 +5,9 @@ import { defineConfig, devices } from "@playwright/test";
  *
  * - Visual regression suite runs against the production preview server.
  * - Three viewports: mobile (390x844), tablet (820x1180) and desktop (1440x900).
- * - Baselines live in e2e/baselines/<project>/<name>.png.
+ * - Baselines live in e2e/baselines/<platform>/<project>/<name>.png.
+ *   Font rasterisation differs between operating systems, so each platform
+ *   keeps its own set (win32 for local Windows, linux for CI).
  */
 const PORT = Number(process.env.E2E_PORT ?? 4173);
 const BASE_URL = process.env.E2E_BASE_URL ?? `http://127.0.0.1:${PORT}`;
@@ -17,7 +19,7 @@ export default defineConfig({
   retries: 0,
   workers: 1,
   reporter: [["list"]],
-  snapshotPathTemplate: "{testDir}/baselines/{projectName}/{arg}{ext}",
+  snapshotPathTemplate: "{testDir}/baselines/{platform}/{projectName}/{arg}{ext}",
   expect: {
     toHaveScreenshot: {
       maxDiffPixelRatio: 0.002,

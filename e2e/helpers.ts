@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { BrowserContext, Page } from "@playwright/test";
 
 /** Fixed time used to keep the footer year (and any date) stable in snapshots. */
 const FIXED_TIME = new Date("2026-01-15T12:00:00.000Z");
@@ -112,4 +112,25 @@ export async function openAndSettle(page: Page, path: string): Promise<void> {
   await prepareForScreenshot(page);
   await gotoApp(page, path);
   await settlePage(page);
+}
+
+/**
+ * Add the admin session cookie to a browser context. Works for both the local
+ * `admin_session` cookie and the production `__Host-admin_session` cookie.
+ */
+export async function addAdminSessionCookie(
+  context: BrowserContext,
+  baseUrl: string,
+  session: { token: string; cookieName: string }
+): Promise<void> {
+  await context.addCookies([
+    {
+      name: session.cookieName,
+      value: session.token,
+      url: baseUrl,
+      httpOnly: true,
+      sameSite: "Lax",
+      secure: session.cookieName.startsWith("__Host-"),
+    },
+  ]);
 }

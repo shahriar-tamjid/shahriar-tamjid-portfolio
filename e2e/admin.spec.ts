@@ -1,6 +1,7 @@
 import { test, expect, type APIRequestContext } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
+import { addAdminSessionCookie } from "./helpers";
 
 /**
  * Admin CMS end-to-end tests.
@@ -16,6 +17,7 @@ const TSX_CLI = path.join(process.cwd(), "node_modules", "tsx", "dist", "cli.mjs
 interface TestSession {
   token: string;
   cookie: string;
+  cookieName: string;
   githubId: string;
 }
 
@@ -96,7 +98,7 @@ test.describe("admin CMS", () => {
   });
 
   test.beforeEach(async ({ context }) => {
-    await context.addCookies([{ name: "admin_session", value: session.token, url: BASE_URL }]);
+    await addAdminSessionCookie(context, BASE_URL, session);
   });
 
   async function api<T>(
